@@ -60,13 +60,13 @@ const ContactSection = () => {
           className="text-center mb-20"
         >
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-xs font-mono text-gray-400 mb-4 tracking-wider uppercase">
-            <Terminal className="w-3.5 h-3.5 text-neon-cyan" /> Portal de Integração
+            <Terminal className="w-3.5 h-3.5 text-neon-cyan" /> Contato
           </div>
           <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight mb-4">
-            Inicie a <span className="bg-clip-text text-transparent bg-gradient-to-r from-neon-cyan to-cyber-purple font-mono">Conexão</span>
+            Fale com a ATS
           </h2>
           <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Tem um projeto ou fluxo para automatizar? Estabeleça contato com nossos engenheiros de sistemas.
+            Tem um processo para automatizar ou um sistema para construir? Conte o que precisa e respondemos pelo WhatsApp.
           </p>
         </motion.div>
 
@@ -84,7 +84,7 @@ const ContactSection = () => {
               <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-neon-cyan to-cyber-purple" />
               
               <h3 className="text-xl font-bold text-white mb-8 tracking-tight flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-neon-cyan" /> Canais Operacionais
+                <Cpu className="w-5 h-5 text-neon-cyan" /> Canais de contato
               </h3>
               
               <div className="space-y-8">
@@ -93,11 +93,11 @@ const ContactSection = () => {
                     <WhatsAppIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-mono">// WHATSAPP</p>
+                    <p className="text-xs text-gray-500 font-mono">WHATSAPP</p>
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="text-white text-sm font-semibold hover:text-[#25D366] transition-colors">
                       +55 54 9146-2117
                     </a>
-                    <p className="text-xs text-gray-500 mt-1">Resposta na hora com a IA da ATS</p>
+                    <p className="text-xs text-gray-500 mt-1">Atendimento imediato</p>
                   </div>
                 </div>
 
@@ -106,7 +106,7 @@ const ContactSection = () => {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-mono">// EMAIL</p>
+                    <p className="text-xs text-gray-500 font-mono">EMAIL</p>
                     <a href="mailto:contato@atssistemas.ia.br" className="text-white text-sm font-semibold hover:text-neon-cyan transition-colors break-all">
                       contato@atssistemas.ia.br
                     </a>
@@ -118,7 +118,7 @@ const ContactSection = () => {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <p className="text-xs text-gray-500 font-mono">// SEDE</p>
+                    <p className="text-xs text-gray-500 font-mono">SEDE</p>
                     <p className="text-white text-sm font-semibold">Espumoso, RS - Brasil</p>
                   </div>
                 </div>
@@ -144,14 +144,14 @@ const ContactSection = () => {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                 <div className="space-y-2">
-                  <label htmlFor="name" className="text-xs font-mono text-gray-500 uppercase tracking-wider">Nome Completo</label>
+                  <label htmlFor="name" className="text-xs font-mono text-gray-500 uppercase tracking-wider">Nome</label>
                   <input 
                     type="text" 
                     id="name"
                     name="name"
                     required
-                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(41,171,226,0.15)] transition-all duration-300"
-                    placeholder="Identifique-se"
+                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(169,188,205,0.15)] transition-all duration-300"
+                    placeholder="Seu nome"
                   />
                 </div>
                 <div className="space-y-2">
@@ -163,7 +163,7 @@ const ContactSection = () => {
                     required
                     autoComplete="tel"
                     inputMode="tel"
-                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(41,171,226,0.15)] transition-all duration-300"
+                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(169,188,205,0.15)] transition-all duration-300"
                     placeholder="(54) 99999-9999"
                   />
                 </div>
@@ -176,38 +176,38 @@ const ContactSection = () => {
                     type="text" 
                     id="company"
                     name="company"
-                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(41,171,226,0.15)] transition-all duration-300"
-                    placeholder="Nome da corporação"
+                    className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(169,188,205,0.15)] transition-all duration-300"
+                    placeholder="Nome da empresa (opcional)"
                   />
                 </div>
               </div>
 
               <div className="space-y-2 mb-8">
-                <label htmlFor="message" className="text-xs font-mono text-gray-500 uppercase tracking-wider">Protocolo de Mensagem</label>
+                <label htmlFor="message" className="text-xs font-mono text-gray-500 uppercase tracking-wider">Mensagem</label>
                 <textarea 
                   id="message"
                   name="message"
                   required
                   rows={4}
-                  className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(41,171,226,0.15)] transition-all duration-300 resize-none"
-                  placeholder="Descreva as especificações do seu projeto ou sistema..."
+                  className="w-full bg-space-black border border-white/5 rounded-xl px-4 py-3.5 text-sm text-white focus:outline-none focus:border-neon-cyan/50 focus:ring-1 focus:ring-neon-cyan/30 focus:shadow-[0_0_15px_rgba(169,188,205,0.15)] transition-all duration-300 resize-none"
+                  placeholder="Conte o que você precisa"
                 ></textarea>
               </div>
 
               <button 
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-neon-cyan to-cyber-purple text-space-black font-extrabold text-sm tracking-widest uppercase py-4 rounded-xl hover:brightness-110 active:scale-[0.99] transition-all duration-300 shadow-[0_0_20px_rgba(41,171,226,0.2)] hover:shadow-[0_0_35px_rgba(41,171,226,0.5)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="w-full bg-gradient-to-r from-neon-cyan to-cyber-purple text-space-black font-extrabold text-sm tracking-widest uppercase py-4 rounded-xl hover:brightness-110 active:scale-[0.99] transition-all duration-300 shadow-[0_0_20px_rgba(169,188,205,0.2)] hover:shadow-[0_0_35px_rgba(169,188,205,0.5)] flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
               >
                 {loading ? (
                   <>
                     <Loader2 className="w-5 h-5 animate-spin" />
-                    Transmitindo...
+                    Enviando...
                   </>
                 ) : (
                   <>
                     <Send className="w-4 h-4" />
-                    Transmitir Protocolo
+                    Enviar mensagem
                   </>
                 )}
               </button>
@@ -224,7 +224,7 @@ const ContactSection = () => {
                   className="mt-4 p-4 bg-cyber-emerald/10 border border-cyber-emerald/30 rounded-xl flex items-center gap-3 text-cyber-emerald text-sm font-mono"
                 >
                   <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                  <p>Protocolo transmitido! A IA da ATS já está te chamando no WhatsApp. 🚀</p>
+                  <p>Mensagem recebida. Vamos responder pelo WhatsApp informado em instantes.</p>
                 </motion.div>
               )}
 
@@ -236,7 +236,7 @@ const ContactSection = () => {
                 >
                   <XCircle className="w-5 h-5 flex-shrink-0" />
                   <p>
-                    Falha na transmissão. Tente de novo ou{' '}
+                    Não foi possível enviar. Tente de novo ou{' '}
                     <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="underline text-[#25D366]">
                       fale direto no WhatsApp
                     </a>.

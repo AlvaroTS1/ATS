@@ -26,9 +26,9 @@ import { cn } from '../../lib/utils';
 
 /** Group labels of the Inteligência network, in the same order as the world's groups. */
 const GROUP_LABELS = [
-  { label: 'Inteligência humana', color: '#EAF6FF' },
+  { label: 'Inteligência humana', color: '#E7ECF1' },
   { label: 'Inteligência artificial', color: '#00D4FF' },
-  { label: 'Engenharia de software', color: '#A855F7' },
+  { label: 'Engenharia de software', color: '#8A9DB0' },
 ];
 
 const POSTER = frameUrl(OPENING, 0);
@@ -205,7 +205,7 @@ const CinematicStage: React.FC<{ onWebGLFailure: () => void }> = ({ onWebGLFailu
           : `${String(current + 1).padStart(2, '0')} / ${String(CHAPTERS.length).padStart(2, '0')} · ${CHAPTERS[current].label}`;
         if (chipTextRef.current.textContent !== text) chipTextRef.current.textContent = text;
       }
-      if (chipDotRef.current) chipDotRef.current.style.backgroundColor = focused ? focused.accent.from : '#29ABE2';
+      if (chipDotRef.current) chipDotRef.current.style.backgroundColor = focused ? focused.accent.from : '#A9BCCD';
       if (chipRef.current) chipRef.current.style.opacity = p > 0.02 && p < 0.985 ? '1' : '0';
       if (cueRef.current) cueRef.current.style.opacity = p < 0.02 ? String(1 - p / 0.02) : '0';
 
@@ -649,7 +649,7 @@ const CinematicStage: React.FC<{ onWebGLFailure: () => void }> = ({ onWebGLFailu
           className="absolute bottom-4 left-1/2 z-20 -translate-x-1/2 opacity-0 transition-opacity duration-500 md:hidden"
         >
           <div className="flex items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-space-black/60 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-300 backdrop-blur-md">
-            <span ref={chipDotRef} className="h-1.5 w-1.5 rounded-full shadow-[0_0_8px_currentColor]" style={{ backgroundColor: '#29ABE2' }} />
+            <span ref={chipDotRef} className="h-1.5 w-1.5 rounded-full shadow-[0_0_8px_currentColor]" style={{ backgroundColor: '#A9BCCD' }} />
             <span ref={chipTextRef} />
           </div>
         </div>

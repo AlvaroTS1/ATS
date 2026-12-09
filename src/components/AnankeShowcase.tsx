@@ -17,8 +17,8 @@ import { useReveal } from '../hooks/useReveal';
 import { REVEAL_DORMANT, revealDelay } from '../lib/reveal';
 import { cn } from '../lib/utils';
 
-const GOLD = '#F2C867';
-const GOLD_DEEP = '#C48C2C';
+const GOLD = '#C9B583';
+const GOLD_DEEP = '#9A8559';
 
 const usePrefersReducedMotion = () => {
   const [reduced, setReduced] = useState(false);
@@ -71,7 +71,7 @@ const MeshDiagram: React.FC<{ animate: boolean }> = ({ animate }) => {
           <stop offset="1" stopColor={GOLD} stopOpacity="0.15" />
         </linearGradient>
         <radialGradient id="ananke-pulse">
-          <stop offset="0" stopColor="#fff7dc" />
+          <stop offset="0" stopColor="#EEE7D6" />
           <stop offset="0.4" stopColor={GOLD} />
           <stop offset="1" stopColor={GOLD} stopOpacity="0" />
         </radialGradient>
@@ -135,11 +135,11 @@ const AnankePhone: React.FC<{ animate: boolean }> = ({ animate }) => (
       className="absolute -inset-10 rounded-full blur-3xl opacity-40 pointer-events-none"
       style={{ background: `radial-gradient(circle, ${GOLD}55, transparent 65%)` }}
     />
-    <div className="relative border-[11px] border-[#0c0c0f] bg-black rounded-[2.8rem] shadow-2xl overflow-hidden ring-1 ring-[#f2c867]/20">
+    <div className="relative border-[11px] border-[#0c0c0f] bg-black rounded-[2.8rem] shadow-2xl overflow-hidden ring-1 ring-[#C9B583]/20">
       <div className="bg-gradient-to-b from-[#0d1220] via-[#07090f] to-black px-5 pt-3 pb-6">
         <div className="flex justify-between items-center text-[10px] text-white/50 mb-4">
           <span>9:41</span>
-          <span className="flex items-center gap-1 text-amber-200/80">
+          <span className="flex items-center gap-1 text-stone-200/80">
             <WifiOff className="w-3 h-3" /> sem internet
           </span>
         </div>
@@ -152,13 +152,13 @@ const AnankePhone: React.FC<{ animate: boolean }> = ({ animate }) => (
           </div>
         </div>
 
-        <div className="rounded-xl border border-[#f2c867]/20 bg-[#f2c867]/[0.05] px-3 py-2.5 mb-3">
+        <div className="rounded-xl border border-[#C9B583]/20 bg-[#C9B583]/[0.05] px-3 py-2.5 mb-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#f2c867]">
+            <span className="text-[10px] font-semibold uppercase tracking-widest text-[#C9B583]">
               Rede local
             </span>
-            <span className="flex items-center gap-1 text-[10px] text-emerald-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex items-center gap-1 text-[10px] text-cyber-emerald">
+              <span className="w-1.5 h-1.5 rounded-full bg-cyber-emerald animate-pulse" />
               4 aparelhos
             </span>
           </div>
@@ -174,13 +174,13 @@ const AnankePhone: React.FC<{ animate: boolean }> = ({ animate }) => (
           <p className="text-[10px] text-gray-400 flex items-center gap-1">
             <MapPin className="w-3 h-3" /> GPS ±8 m · há 2 min
           </p>
-          <p className="mt-1.5 text-[10px] text-emerald-300 flex items-center gap-1">
+          <p className="mt-1.5 text-[10px] text-cyber-emerald flex items-center gap-1">
             <ShieldCheck className="w-3 h-3" /> confirmado por 3 aparelhos
           </p>
         </div>
 
         <div className="flex justify-end">
-          <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-br from-[#f2c867]/25 to-[#c48c2c]/15 border border-[#f2c867]/25 px-3 py-2 text-[11px] text-amber-50">
+          <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-gradient-to-br from-[#C9B583]/25 to-[#9A8559]/15 border border-[#C9B583]/25 px-3 py-2 text-[11px] text-stone-50">
             Estamos bem, no abrigo da escola.
             <span className="mt-0.5 flex items-center justify-end gap-1 text-[9px] text-[#d6c79e]/80">
               <Lock className="w-2.5 h-2.5" /> cifrada · entregue ✓✓
@@ -239,7 +239,7 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
           <Reveal>
             <div className="flex items-center gap-3 mb-5">
-              <img src="/ananke/simbolo.webp" alt="" className="w-16 h-auto drop-shadow-[0_0_18px_rgba(242,200,103,0.45)]" draggable={false} />
+              <img src="/ananke/simbolo.webp" alt="" className="w-16 h-auto drop-shadow-[0_0_18px_rgba(201,181,131,0.45)]" draggable={false} />
               <StatusBadge status={product.status} />
             </div>
             <span
@@ -248,7 +248,7 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
             >
               {product.category}
             </span>
-            <h3 className="text-4xl md:text-6xl font-black tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-[#fff1c4] via-[#f2c867] to-[#c48c2c]">
+            <h3 className="text-4xl md:text-6xl font-black tracking-[0.12em] text-transparent bg-clip-text bg-gradient-to-r from-[#E6DCC3] via-[#C9B583] to-[#9A8559]">
               ANANKE
             </h3>
             <p className="mt-3 text-lg md:text-xl font-semibold text-white">
@@ -286,7 +286,7 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
               <div className="mt-5 space-y-3">
                 <div className="flex flex-wrap gap-2 text-[11px]">
                   {[`Versão ${ANANKE_APK_INFO.version}`, ANANKE_APK_INFO.size, ANANKE_APK_INFO.minAndroid, 'Grátis'].map((t) => (
-                    <span key={t} className="rounded-full border border-[#f2c867]/20 bg-[#f2c867]/[0.05] px-2.5 py-1 text-[#e9d9a8]">
+                    <span key={t} className="rounded-full border border-[#C9B583]/20 bg-[#C9B583]/[0.05] px-2.5 py-1 text-[#e9d9a8]">
                       {t}
                     </span>
                   ))}
@@ -298,7 +298,7 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
                     href={ANANKE_WEB_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="underline decoration-dotted underline-offset-2 hover:text-[#f2c867]"
+                    className="underline decoration-dotted underline-offset-2 hover:text-[#C9B583]"
                   >
                     Abra a versão web
                   </a>{' '}
@@ -306,11 +306,11 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
                 </p>
               </div>
             ) : (
-              <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#f2c867]/15 bg-[#f2c867]/[0.04] px-4 py-3 text-xs leading-relaxed text-gray-400">
-                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#f2c867] animate-pulse" />
+              <div className="mt-5 flex items-start gap-3 rounded-xl border border-[#C9B583]/15 bg-[#C9B583]/[0.04] px-4 py-3 text-xs leading-relaxed text-gray-400">
+                <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[#C9B583] animate-pulse" />
                 <span>
                   A versão web abre direto no navegador e pode ser adicionada à tela inicial.
-                  O <strong className="font-semibold text-[#f2c867]">app para Android</strong> (com
+                  O <strong className="font-semibold text-[#C9B583]">app para Android</strong> (com
                   Bluetooth e Wi-Fi automático) chega em breve — primeiro por APK, depois no Google Play.
                 </span>
               </div>
@@ -336,7 +336,7 @@ const AnankeShowcase: React.FC<{ product: Product }> = ({ product }) => {
               return (
                 <div
                   key={step.title}
-                  className="snap-center shrink-0 w-[80%] sm:w-[60%] md:w-auto rounded-2xl border border-[#f2c867]/15 bg-gradient-to-b from-[#f2c867]/[0.06] to-transparent p-6"
+                  className="snap-center shrink-0 w-[80%] sm:w-[60%] md:w-auto rounded-2xl border border-[#C9B583]/15 bg-gradient-to-b from-[#C9B583]/[0.06] to-transparent p-6"
                 >
                   <div className="flex items-center gap-3 mb-3">
                     <span

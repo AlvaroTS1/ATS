@@ -6,6 +6,7 @@ import {
   Sparkles,
   Vote,
   Infinity as InfinityIcon,
+  Bot,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -107,7 +108,7 @@ export const products: Product[] = [
       },
     ],
     icon: Vote,
-    accent: { from: '#22D3EE', to: '#34D399', glow: 'rgba(34,211,238,0.35)' },
+    accent: { from: '#A9BCCD', to: '#7F95AA', glow: 'rgba(0,0,0,0)' },
     ctas: [
       {
         label: 'Saiba mais',
@@ -146,7 +147,7 @@ export const products: Product[] = [
     ],
     icon: InfinityIcon,
     // Dourado da marca ANANKE (o infinito unindo dois celulares).
-    accent: { from: '#F2C867', to: '#C48C2C', glow: 'rgba(242,200,103,0.35)' },
+    accent: { from: '#C9B583', to: '#9A8559', glow: 'rgba(0,0,0,0)' },
     ctas: [
       ANANKE_APK_URL
         ? {
@@ -163,6 +164,42 @@ export const products: Product[] = [
             external: true,
           },
       { label: 'Saiba mais', href: '#ananke', variant: 'ghost' },
+    ],
+  },
+  {
+    id: 'marte-netuno',
+    name: 'Marte & Netuno',
+    category: 'Assistentes de IA por voz · Em breve',
+    tagline: 'Marte comanda. Netuno protege.',
+    status: 'soon',
+    short:
+      'Dois assistentes de IA que conversam por voz em tempo real: Marte executa tarefas, Netuno cuida da segurança. Por dentro, o Protocolo TITAN.',
+    long:
+      'Marte e Netuno formam o sistema de assistentes de IA da ATS, hoje em uso interno e em preparação para o público. Marte comanda: conversa por voz, consulta informações e executa tarefas no computador quando você pede. Netuno protege: acompanha o ambiente, localiza o celular e responde a incidentes. Por dentro roda o Protocolo TITAN, a camada de proteção total do app.',
+    highlights: [
+      {
+        title: 'Conversa por voz',
+        description: 'Chame "Marte" ou "Netuno" e converse em tempo real, em português.',
+      },
+      {
+        title: 'Protocolo TITAN',
+        description:
+          'Ações críticas só com a biometria do dono; tudo fica registrado e é conferido de fora, de forma independente.',
+      },
+      {
+        title: 'Modo Sentinela',
+        description: 'Localiza o celular, dispara alarme e bloqueia o aparelho em caso de perda ou roubo.',
+      },
+    ],
+    icon: Bot,
+    accent: { from: '#B4674A', to: '#4E6E96', glow: 'rgba(0,0,0,0)' },
+    ctas: [
+      {
+        label: 'Quero saber mais',
+        href: 'https://wa.me/555491462117?text=' + encodeURIComponent('Olá! Quero saber mais sobre o Marte & Netuno (Protocolo TITAN).'),
+        external: true,
+        variant: 'primary',
+      },
     ],
   },
   {
@@ -193,7 +230,7 @@ export const products: Product[] = [
       },
     ],
     icon: ShieldCheck,
-    accent: { from: '#29ABE2', to: '#6366F1', glow: 'rgba(41,171,226,0.35)' },
+    accent: { from: '#A9BCCD', to: '#7F95AA', glow: 'rgba(0,0,0,0)' },
     ctas: [
       {
         label: 'Acessar aplicativo',
@@ -232,7 +269,7 @@ export const products: Product[] = [
       },
     ],
     icon: ShoppingBag,
-    accent: { from: '#A855F7', to: '#EC4899', glow: 'rgba(168,85,247,0.35)' },
+    accent: { from: '#B3A7B8', to: '#8F8397', glow: 'rgba(0,0,0,0)' },
     ctas: [
       {
         label: 'Experimentar',
@@ -272,7 +309,7 @@ export const products: Product[] = [
     ],
     icon: Coffee,
     // NOTE: Coffee Break keeps its warm signature orange within the shared system.
-    accent: { from: '#F97316', to: '#F59E0B', glow: 'rgba(249,115,22,0.35)' },
+    accent: { from: '#C9A27E', to: '#A88A6A', glow: 'rgba(0,0,0,0)' },
     ctas: [
       {
         label: 'Baixar na Play Store',
@@ -311,7 +348,7 @@ export const products: Product[] = [
       },
     ],
     icon: Sparkles,
-    accent: { from: '#00D4FF', to: '#A855F7', glow: 'rgba(0,212,255,0.35)' },
+    accent: { from: '#A9BCCD', to: '#7F95AA', glow: 'rgba(0,0,0,0)' },
     ctas: [{ label: 'Quero ser avisado', waitlist: true, variant: 'primary' }],
   },
   {
@@ -342,7 +379,7 @@ export const products: Product[] = [
       },
     ],
     icon: Boxes,
-    accent: { from: '#10B981', to: '#29ABE2', glow: 'rgba(16,185,129,0.35)' },
+    accent: { from: '#8FAE9B', to: '#6F8C7B', glow: 'rgba(0,0,0,0)' },
     ctas: [{ label: 'Lista de espera', waitlist: true, variant: 'primary' }],
   },
 ];

@@ -73,8 +73,8 @@ const phaseMeta: Record<
   next: {
     icon: <CircleDot className="w-4 h-4" />,
     label: 'Planejado',
-    color: 'text-amber-300',
-    ring: 'border-amber-300/30 bg-amber-300/10',
+    color: 'text-stone-300',
+    ring: 'border-stone-300/30 bg-stone-300/10',
   },
 };
 

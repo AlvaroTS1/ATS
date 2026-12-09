@@ -14,13 +14,13 @@ const STATUS_STYLE: Record<ProductStatus, { pill: string; dot: string; label: st
     label: 'Disponível',
   },
   beta: {
-    pill: 'bg-sky-400/10 border-sky-400/25 text-sky-300',
-    dot: 'bg-sky-300 animate-pulse',
+    pill: 'bg-slate-400/10 border-slate-400/25 text-slate-300',
+    dot: 'bg-slate-300 animate-pulse',
     label: 'Beta aberto',
   },
   soon: {
-    pill: 'bg-amber-400/10 border-amber-400/25 text-amber-300',
-    dot: 'bg-amber-300 animate-ping',
+    pill: 'bg-stone-400/10 border-stone-400/25 text-stone-300',
+    dot: 'bg-stone-300 animate-ping',
     label: 'Em breve',
   },
 };

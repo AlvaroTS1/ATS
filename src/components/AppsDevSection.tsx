@@ -127,7 +127,7 @@ const ReencontraMockup: React.FC = () => (
         <div className="flex gap-1.5">
           <span className="w-3 h-3 rounded-full bg-red-500/30" />
           <span className="w-3 h-3 rounded-full bg-yellow-500/30" />
-          <span className="w-3 h-3 rounded-full bg-green-500/30" />
+          <span className="w-3 h-3 rounded-full bg-cyber-emerald/30" />
         </div>
         <div className="text-[10px] text-gray-500 tracking-wider">
           reencontra.atssistemas.ia.br
@@ -156,7 +156,7 @@ const ReencontraMockup: React.FC = () => (
 
         <div className="bg-space-black/60 border border-white/5 p-4 rounded-xl space-y-3.5">
           <div className="text-[9px] text-gray-500 uppercase tracking-widest font-bold flex justify-between">
-            <span>// LINHA DO TEMPO</span>
+            <span>LINHA DO TEMPO</span>
             <Server className="w-3.5 h-3.5 text-gray-600" />
           </div>
           <div className="flex items-start gap-2.5 py-1 border-b border-white/5">
@@ -307,13 +307,13 @@ const CoffeeBreakMockup: React.FC = () => (
         </div>
         <div className="px-5 pt-2 pb-1 z-10">
           <div className="flex justify-between items-center mb-5">
-            <div className="w-7 h-7 rounded-lg bg-orange-500/10 border border-orange-500/20 flex items-center justify-center">
-              <Coffee className="w-3.5 h-3.5 text-orange-500" />
+            <div className="w-7 h-7 rounded-lg bg-stone-500/10 border border-stone-500/20 flex items-center justify-center">
+              <Coffee className="w-3.5 h-3.5 text-stone-500" />
             </div>
             <div className="w-7 h-7 rounded-full bg-white/5 border border-white/10" />
           </div>
           <h3 className="text-xl font-bold text-white leading-tight">
-            Coffee <span className="text-orange-500">Break</span>
+            Coffee <span className="text-stone-500">Break</span>
           </h3>
           <p className="text-[10px] text-gray-500">Sua pausa, mais rápida</p>
         </div>
@@ -328,7 +328,7 @@ const CoffeeBreakMockup: React.FC = () => (
               key={cat}
               className={`px-3 py-1 rounded-md text-[10px] font-semibold ${
                 i === 0
-                  ? 'bg-orange-500 text-space-black'
+                  ? 'bg-stone-500 text-space-black'
                   : 'bg-white/5 text-gray-400'
               }`}
             >
@@ -337,7 +337,7 @@ const CoffeeBreakMockup: React.FC = () => (
           ))}
         </div>
         <div className="flex-1 px-5 pb-5 overflow-hidden z-10 relative">
-          <div className="w-full h-28 rounded-xl bg-gradient-to-r from-orange-600 to-orange-400 p-3.5 relative overflow-hidden">
+          <div className="w-full h-28 rounded-xl bg-gradient-to-r from-stone-600 to-stone-400 p-3.5 relative overflow-hidden">
             <div className="absolute right-0 top-0 w-24 h-full bg-black/10 -skew-x-12 transform translate-x-4" />
             <p className="text-white font-bold text-base">Oferta relâmpago</p>
             <p className="text-white/80 text-[10px]">Espresso + Croissant</p>
@@ -361,7 +361,7 @@ const CoffeeBreakMockup: React.FC = () => (
             <motion.div
               animate={{ scale: [1, 1.1, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20"
+              className="w-10 h-10 bg-stone-500 rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20"
             >
               <ShoppingBag className="w-4 h-4 text-space-black" />
             </motion.div>
@@ -375,8 +375,8 @@ const CoffeeBreakMockup: React.FC = () => (
       className="absolute top-20 -right-8 bg-space-dark/85 backdrop-blur-md p-4 rounded-xl border border-white/10 shadow-xl hidden md:block"
     >
       <div className="flex items-center gap-3">
-        <div className="w-8 h-8 rounded-lg bg-orange-500/10 flex items-center justify-center">
-          <Clock className="w-4 h-4 text-orange-500" />
+        <div className="w-8 h-8 rounded-lg bg-stone-500/10 flex items-center justify-center">
+          <Clock className="w-4 h-4 text-stone-500" />
         </div>
         <div>
           <p className="text-[10px] text-gray-500 uppercase font-semibold">

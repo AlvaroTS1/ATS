@@ -14,7 +14,7 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="max-w-sm space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 flex items-center justify-center bg-neon-cyan/5 rounded-xl border border-neon-cyan/20 shadow-[0_0_10px_rgba(41,171,226,0.1)]">
+              <div className="w-9 h-9 flex items-center justify-center bg-neon-cyan/5 rounded-xl border border-neon-cyan/20 shadow-[0_0_10px_rgba(169,188,205,0.1)]">
                 <Cpu className="w-5 h-5 text-neon-cyan" />
               </div>
               <span className="text-xl font-bold tracking-tight text-white">
@@ -29,7 +29,7 @@ const Footer = () => {
           {/* Links Column */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 w-full lg:w-auto">
             <div>
-              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">// NAVEGAÇÃO</h4>
+              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">NAVEGAÇÃO</h4>
               <ul className="space-y-2 text-sm text-gray-500">
                 <li><Link to="/#home" className="hover:text-neon-cyan transition-colors">Início</Link></li>
                 <li><Link to="/#solutions" className="hover:text-neon-cyan transition-colors">Soluções</Link></li>
@@ -41,9 +41,9 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">// SOLUÇÕES</h4>
+              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">SOLUÇÕES</h4>
               <ul className="space-y-2 text-sm text-gray-500">
-                <li><Link to="/#ananke" className="hover:text-[#f2c867] transition-colors">ANANKE · Beta</Link></li>
+                <li><Link to="/#ananke" className="hover:text-[#C9B583] transition-colors">ANANKE · Beta</Link></li>
                 <li><a href="https://reencontra.atssistemas.ia.br" target="_blank" rel="noopener noreferrer" className="hover:text-neon-cyan transition-colors">Reencontra</a></li>
                 <li><a href="https://fusionbuy.atssistemas.ia.br" target="_blank" rel="noopener noreferrer" className="hover:text-neon-cyan transition-colors">Fusion Buy AI</a></li>
                 <li><a href="https://play.google.com/store/apps/details?id=com.mano.coffeebreak" target="_blank" rel="noopener noreferrer" className="hover:text-neon-cyan transition-colors">Coffee Break</a></li>
@@ -53,7 +53,7 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">// CONTATO</h4>
+              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">CONTATO</h4>
               <ul className="space-y-2 text-sm text-gray-500">
                 <li><a href="mailto:contato@atssistemas.ia.br" className="hover:text-neon-cyan transition-colors break-all">contato@atssistemas.ia.br</a></li>
                 <li>Espumoso, RS - Brasil</li>
@@ -61,12 +61,12 @@ const Footer = () => {
             </div>
 
             <div>
-              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">// SOCIAL</h4>
+              <h4 className="text-white text-xs font-mono uppercase tracking-wider mb-4">SOCIAL</h4>
               <div className="flex gap-3">
-                <a href="https://www.instagram.com/ats.sistemas" target="_blank" rel="noopener noreferrer" aria-label="Instagram da ATS Sistemas" className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:bg-cyber-purple hover:text-white hover:shadow-[0_0_15px_rgba(168,85,247,0.4)] transition-all duration-300">
+                <a href="https://www.instagram.com/ats.sistemas" target="_blank" rel="noopener noreferrer" aria-label="Instagram da ATS Sistemas" className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:bg-cyber-purple hover:text-white hover:shadow-[0_0_15px_rgba(138,157,176,0.4)] transition-all duration-300">
                   <Instagram size={16} />
                 </a>
-                <a href="https://www.linkedin.com/company/ats-sistemas" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ATS Sistemas" className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-cyan hover:text-space-black hover:shadow-[0_0_15px_rgba(41,171,226,0.4)] transition-all duration-300">
+                <a href="https://www.linkedin.com/company/ats-sistemas" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn da ATS Sistemas" className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:bg-neon-cyan hover:text-space-black hover:shadow-[0_0_15px_rgba(169,188,205,0.4)] transition-all duration-300">
                   <Linkedin size={16} />
                 </a>
                 <a href="mailto:contato@atssistemas.ia.br" aria-label="Enviar e-mail para a ATS Sistemas" className="w-9 h-9 rounded-xl bg-white/[0.03] border border-white/5 flex items-center justify-center text-gray-400 hover:bg-cyber-pink hover:text-white hover:shadow-[0_0_15px_rgba(236,72,153,0.4)] transition-all duration-300">

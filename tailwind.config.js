@@ -11,17 +11,22 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['"IBM Plex Sans"', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        serif: ['"Source Serif 4"', 'Georgia', 'serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
       colors: {
-        'neon-cyan': '#29ABE2',
+        'neon-cyan': '#A9BCCD',
         'dark-blue': '#0A1628',
-        'glow-blue': '#00D4FF',
-        'background': '#030712',
-        'space-black': '#030712',
-        'space-dark': '#070b14',
-        'dark-gray': '#0e131f',
-        'cyber-purple': '#a855f7',
-        'cyber-pink': '#ec4899',
-        'cyber-emerald': '#10b981',
+        'glow-blue': '#A9BCCD',
+        'background': '#0C0E11',
+        'space-black': '#0C0E11',
+        'space-dark': '#121519',
+        'dark-gray': '#181C21',
+        'cyber-purple': '#8A9DB0',
+        'cyber-pink': '#8A9DB0',
+        'cyber-emerald': '#8FAE9B',
       },
       animation: {
         'glow': 'glow 2s ease-in-out infinite alternate',
@@ -33,14 +38,8 @@ export default {
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
       },
       keyframes: {
-        glow: {
-          'from': { textShadow: '0 0 10px rgba(41,171,226,0.3), 0 0 20px rgba(41,171,226,0.2)' },
-          'to': { textShadow: '0 0 20px rgba(41,171,226,0.6), 0 0 35px rgba(0,212,255,0.4)' },
-        },
-        'glow-purple': {
-          'from': { textShadow: '0 0 10px rgba(168,85,247,0.3), 0 0 20px rgba(168,85,247,0.2)' },
-          'to': { textShadow: '0 0 20px rgba(168,85,247,0.6), 0 0 35px rgba(236,72,153,0.4)' },
-        },
+        glow: { 'from': {}, 'to': {} },
+        'glow-purple': { 'from': {}, 'to': {} },
         float: {
           '0%, 100%': { transform: 'translateY(0px)' },
           '50%': { transform: 'translateY(-15px)' },

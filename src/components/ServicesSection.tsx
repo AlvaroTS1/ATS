@@ -56,7 +56,7 @@ const ServicesSection: React.FC = () => {
       id="services"
       className="relative py-24 md:py-28 bg-space-black/70 backdrop-blur-[2px] overflow-hidden"
     >
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,212,255,0.03)_0%,transparent_70%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(169,188,205,0.03)_0%,transparent_70%)]" />
 
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <SectionHeading

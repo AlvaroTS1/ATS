@@ -106,14 +106,14 @@ const MobileDock: React.FC = () => {
               >
                 <span
                   className={cn(
-                    'flex h-14 w-14 items-center justify-center rounded-full text-space-black shadow-[0_6px_24px_rgba(242,200,103,0.45)] ring-4 ring-space-black',
-                    isActive && 'ring-[#f2c867]/30',
+                    'flex h-14 w-14 items-center justify-center rounded-full text-space-black shadow-[0_6px_24px_rgba(201,181,131,0.45)] ring-4 ring-space-black',
+                    isActive && 'ring-[#C9B583]/30',
                   )}
-                  style={{ backgroundImage: 'linear-gradient(135deg, #fff1c4, #f2c867 45%, #c48c2c)' }}
+                  style={{ backgroundImage: 'linear-gradient(135deg, #E6DCC3, #C9B583 45%, #9A8559)' }}
                 >
                   <Icon className="h-7 w-7" />
                 </span>
-                <span className="text-[10px] font-bold tracking-wider text-[#f2c867]">{item.label}</span>
+                <span className="text-[10px] font-bold tracking-wider text-[#C9B583]">{item.label}</span>
               </a>
             );
           }
@@ -127,7 +127,7 @@ const MobileDock: React.FC = () => {
               className={cn(
                 'flex min-w-[3.5rem] flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[10px] font-semibold transition-colors active:bg-white/5',
                 isActive ? 'text-neon-cyan' : 'text-gray-400',
-                item.external && 'text-cyan-300/90',
+                item.external && 'text-slate-300/90',
               )}
             >
               <Icon className="h-5 w-5" />

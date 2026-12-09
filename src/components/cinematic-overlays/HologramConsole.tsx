@@ -136,9 +136,9 @@ const HologramConsole: React.FC = () => {
               // tinted fill. Matching that grammar is what makes this belong;
               // the old cards used a near-opaque fill and a thick brand-coloured
               // border, which is the visual language of a web card.
-              borderColor: `rgba(41, 171, 226, ${0.2 + wake * 0.45})`,
+              borderColor: `rgba(169,188,205, ${0.2 + wake * 0.45})`,
               backgroundColor: `rgba(8, 16, 26, ${0.14 + wake * 0.3})`,
-              boxShadow: `0 0 ${18 + wake * 34}px -12px rgba(41, 171, 226, ${0.15 + wake * 0.4})`,
+              boxShadow: `0 0 ${18 + wake * 34}px -12px rgba(169,188,205, ${0.15 + wake * 0.4})`,
               filter: `brightness(var(--ambient-light))`,
               // Standby is dim and desaturated, waking brings it up. Scale
               // and position never change — the console does not grow into
@@ -159,7 +159,7 @@ const HologramConsole: React.FC = () => {
               <span
                 key={pos}
                 className={cn('absolute h-3.5 w-3.5', pos)}
-                style={{ borderColor: `rgba(41, 171, 226, ${0.35 + wake * 0.5})` }}
+                style={{ borderColor: `rgba(169,188,205, ${0.35 + wake * 0.5})` }}
               />
             ))}
 

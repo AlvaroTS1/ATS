@@ -84,7 +84,7 @@ const HeroHUD: React.FC = () => {
         <span
           aria-hidden="true"
           className="pointer-events-none absolute left-1/2 bottom-full h-14 w-px -translate-x-1/2"
-          style={{ background: 'linear-gradient(to top, rgba(41,171,226,0.4), transparent)' }}
+          style={{ background: 'linear-gradient(to top, rgba(169,188,205,0.4), transparent)' }}
         />
 
         <div
@@ -92,9 +92,9 @@ const HeroHUD: React.FC = () => {
           className="ambient-lit relative overflow-hidden rounded-2xl border backdrop-blur-md px-6 py-7 md:px-8 md:py-8"
           style={{
             backgroundColor: 'rgba(7, 11, 20, 0.6)',
-            borderColor: 'rgba(41, 171, 226, 0.35)',
+            borderColor: 'rgba(169,188,205, 0.35)',
             boxShadow:
-              '0 0 0 1px rgba(41, 171, 226, 0.12), 0 20px 60px -20px rgba(41, 171, 226, 0.3), inset 0 0 30px rgba(41, 171, 226, 0.06)',
+              '0 0 0 1px rgba(169,188,205, 0.12), 0 20px 60px -20px rgba(169,188,205, 0.3), inset 0 0 30px rgba(169,188,205, 0.06)',
             // Lit by the shot, and leaning on the Hall's floor. Smoothing
             // comes from `.ambient-lit`, which transitions the registered
             // custom property this reads — never this `filter` itself.

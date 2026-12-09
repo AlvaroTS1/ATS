@@ -147,9 +147,9 @@ export function createHaloSprite(tex: THREE.Texture, color: THREE.Color, scale: 
 }
 
 export const BRAND = {
-  cyan: new THREE.Color('#29ABE2'),
+  cyan: new THREE.Color('#A9BCCD'),
   glow: new THREE.Color('#00D4FF'),
-  violet: new THREE.Color('#A855F7'),
-  white: new THREE.Color('#EAF6FF'),
+  violet: new THREE.Color('#8A9DB0'),
+  white: new THREE.Color('#E7ECF1'),
   deep: new THREE.Color('#0B3D5C'),
 };

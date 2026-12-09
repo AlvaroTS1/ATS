@@ -38,7 +38,7 @@ const FinalCTASection: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-9">
               <a
                 href="#solutions"
-                className="group px-8 py-4 rounded-xl bg-gradient-to-r from-neon-cyan to-cyber-purple text-space-black font-bold text-base hover:brightness-110 transition-all duration-300 shadow-[0_10px_30px_-8px_rgba(41,171,226,0.4)] flex items-center gap-2"
+                className="group px-8 py-4 rounded-xl bg-gradient-to-r from-neon-cyan to-cyber-purple text-space-black font-bold text-base hover:brightness-110 transition-all duration-300 shadow-[0_10px_30px_-8px_rgba(169,188,205,0.4)] flex items-center gap-2"
               >
                 Ver todas as soluções
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
