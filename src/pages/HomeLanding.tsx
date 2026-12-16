@@ -26,6 +26,7 @@ import MobileDock from '../components/MobileDock';
  * guarantees in practice: no spinner is a real fallback that is
  * essentially never hit, not a fallback that was skipped.
  */
+const ApresentacaoSection = lazy(() => import('../components/ApresentacaoSection'));
 const SolutionsSection = lazy(() => import('../components/SolutionsSection'));
 const ServicesSection = lazy(() => import('../components/ServicesSection'));
 const AppsDevSection = lazy(() => import('../components/AppsDevSection'));
@@ -50,6 +51,7 @@ const HomeLanding: React.FC = () => {
         ? (cb: () => void) => requestIdleCallback(cb, { timeout: 1500 })
         : (cb: () => void) => setTimeout(cb, 1500);
     scheduleIdle(() => {
+      void import('../components/ApresentacaoSection');
       void import('../components/SolutionsSection');
       void import('../components/ServicesSection');
       void import('../components/AppsDevSection');
@@ -74,6 +76,9 @@ const HomeLanding: React.FC = () => {
           intact in the repository and can be restored by swapping this line.
         */}
         <CoreExperience />
+        <Suspense fallback={null}>
+          <ApresentacaoSection />
+        </Suspense>
         <Suspense fallback={null}>
           <SolutionsSection />
         </Suspense>
