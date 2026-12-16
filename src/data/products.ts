@@ -7,6 +7,7 @@ import {
   Vote,
   Infinity as InfinityIcon,
   Bot,
+  QrCode,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -321,6 +322,82 @@ export const products: Product[] = [
     ],
   },
   {
+    id: 'comanda-certa',
+    name: 'Comanda Certa',
+    category: 'Bares, Eventos e Restaurantes · SaaS',
+    tagline: 'Seu dinheiro, seu estoque e seu consumo sob controle.',
+    status: 'available',
+    short:
+      'Carteira digital pré-paga, fichas digitais, recarga por PIX e consumo por QR Code para bares, restaurantes, eventos, clubes e cantinas.',
+    long:
+      'O Comanda Certa é o sistema da ATS para quem vende consumo. O cliente recarrega por PIX e consome pelo QR no próprio celular, sem instalar nada; o atendente lê o QR, escolhe o produto e confirma; o dono acompanha caixa, estoque, equipe e relatórios em tempo real. Três telas, zero papel.',
+    highlights: [
+      {
+        title: 'Carteira e fichas digitais',
+        description:
+          'Saldo pré-pago com recarga por PIX e fichas digitais: o cliente paga antes e consome com o QR pessoal.',
+      },
+      {
+        title: 'Atendimento em segundos',
+        description:
+          'A equipe lê o QR, escolhe produto e quantidade e confirma. Pedidos do app chegam numa fila com código de retirada.',
+      },
+      {
+        title: 'Controle do dono',
+        description:
+          'Caixa, estoque, equipe, contas a receber, auditoria e relatórios num painel único, separado por unidade.',
+      },
+    ],
+    icon: QrCode,
+    accent: { from: '#7FB8A0', to: '#5C9580', glow: 'rgba(0,0,0,0)' },
+    ctas: [
+      {
+        label: 'Conhecer o Comanda Certa',
+        href: 'https://comandacerta.atssistemas.ia.br',
+        variant: 'primary',
+        external: true,
+      },
+    ],
+  },
+  {
+    id: 'estoque-facil',
+    name: 'EstoqueFácil',
+    category: 'Pequeno Varejo · Assinatura',
+    tagline: 'Venda antes de vencer. Perca menos.',
+    status: 'available',
+    short:
+      'Estoque e validade para mercadinho, fruteira, padaria e conveniência, com um motor que avisa o que precisa sair antes de virar perda.',
+    long:
+      'O EstoqueFácil é o app da ATS para o pequeno varejo. O Motor de Giro cruza o ritmo de venda de cada produto com os dias até o vencimento e o histórico de perdas, mostra o dinheiro em risco da semana e sugere o desconto certo, sem passar da margem. Funciona no navegador, instala como aplicativo e guarda os dados no próprio aparelho.',
+    highlights: [
+      {
+        title: 'Motor de Giro',
+        description:
+          'Calcula quanto dá tempo de vender até o vencimento e aponta o excedente antes que ele vire prejuízo.',
+      },
+      {
+        title: 'Desconto que cobre o custo',
+        description:
+          'A sugestão de desconto nunca passa da margem do produto, e a perda evitada é somada de verdade.',
+      },
+      {
+        title: 'Estoque e movimentações',
+        description:
+          'Entradas, saídas, ajustes, perdas e relatórios em PDF, com backup e app instalável no celular.',
+      },
+    ],
+    icon: Boxes,
+    accent: { from: '#6FA48F', to: '#4F8270', glow: 'rgba(0,0,0,0)' },
+    ctas: [
+      {
+        label: 'Conhecer o EstoqueFácil',
+        href: 'https://estoquefacil-eta.vercel.app',
+        variant: 'primary',
+        external: true,
+      },
+    ],
+  },
+  {
     id: 'fusion-ai',
     name: 'Fusion AI',
     category: 'Universo de IA · Em breve',
@@ -350,37 +427,6 @@ export const products: Product[] = [
     icon: Sparkles,
     accent: { from: '#A9BCCD', to: '#7F95AA', glow: 'rgba(0,0,0,0)' },
     ctas: [{ label: 'Quero ser avisado', waitlist: true, variant: 'primary' }],
-  },
-  {
-    id: 'giro-ia',
-    name: 'Giro IA',
-    category: 'Automação Inteligente · Em breve',
-    tagline: 'Inteligência que gira o seu negócio.',
-    status: 'soon',
-    short:
-      'Automação inteligente para acelerar operações e decisões. Estamos afinando os detalhes — reserve seu lugar na lista de espera.',
-    long:
-      'O Giro IA é a solução de automação inteligente da ATS para dar ritmo às operações do seu negócio. Fluxos automatizados, inteligência aplicada e decisões mais rápidas. Em breve — entre na lista de espera e seja avisado no lançamento.',
-    highlights: [
-      {
-        title: 'Operações no Ritmo Certo',
-        description:
-          'Automatize tarefas repetitivas e libere o time para o que importa.',
-      },
-      {
-        title: 'Decisões com Inteligência',
-        description:
-          'Dados e IA trabalhando juntos para apoiar decisões mais rápidas.',
-      },
-      {
-        title: 'Lista de Espera Aberta',
-        description:
-          'Cadastre-se e receba novidades e acesso prioritário no lançamento.',
-      },
-    ],
-    icon: Boxes,
-    accent: { from: '#8FAE9B', to: '#6F8C7B', glow: 'rgba(0,0,0,0)' },
-    ctas: [{ label: 'Lista de espera', waitlist: true, variant: 'primary' }],
   },
 ];
 

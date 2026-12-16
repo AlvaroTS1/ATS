@@ -10,7 +10,7 @@ const faqs = [
   },
   {
     q: 'Os produtos já estão disponíveis?',
-    a: 'Sim. VOTRIX, Reencontra, Coffee Break e Fusion Buy AI já estão no ar e podem ser acessados agora, e a ANANKE está em beta aberto para Android. Fusion AI e Giro IA estão em desenvolvimento — você pode entrar na lista de espera para ser avisado no lançamento.',
+    a: 'Sim. VOTRIX, Reencontra, Comanda Certa, EstoqueFácil, Coffee Break e Fusion Buy AI já estão no ar e podem ser acessados agora, e a ANANKE está em beta aberto para Android. Fusion AI e Marte & Netuno estão em desenvolvimento — você pode entrar na lista de espera para ser avisado no lançamento.',
   },
   {
     q: 'O que é o VOTRIX?',
@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: 'Como faço para acessar ou baixar um produto?',
-    a: 'Cada solução tem seus próprios botões de acesso na seção "Nossas Soluções". O Coffee Break está disponível na Play Store; a ANANKE se instala pelo APK para Android; o VOTRIX, o Reencontra e o Fusion Buy AI funcionam direto pelo navegador.',
+    a: 'Cada solução tem seus próprios botões de acesso na seção "Nossas Soluções". O Coffee Break está disponível na Play Store; a ANANKE se instala pelo APK para Android; o VOTRIX, o Reencontra, o Comanda Certa, o EstoqueFácil e o Fusion Buy AI funcionam direto pelo navegador.',
   },
   {
     q: 'Como entro na lista de espera dos próximos lançamentos?',

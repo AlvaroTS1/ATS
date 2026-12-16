@@ -32,8 +32,10 @@ export const ECOSYSTEM_ORDER = [
   'reencontra',
   'fusion-buy',
   'coffee-break',
+  'comanda-certa',
+  'estoque-facil',
+  'marte-netuno',
   'fusion-ai',
-  'giro-ia',
 ] as const;
 
 export const CHAPTERS: Chapter[] = [
@@ -60,8 +62,8 @@ export const CHAPTERS: Chapter[] = [
     eyebrow: 'Capítulo 3 · Ecossistema',
     title: 'Não são aplicativos isolados.',
     body: 'Cada produto faz parte do ecossistema ATS — mesma qualidade, mesma identidade e evolução constante.',
-    // 7 produtos: ~0,6 tela de rolagem para cada visita, como era com 6.
-    length: 4.8,
+    // 10 produtos: ~0,6 tela de rolagem para cada visita.
+    length: 6.8,
   },
   {
     id: 'inovacao',
@@ -77,7 +79,7 @@ export const CHAPTERS: Chapter[] = [
     label: 'Futuro',
     eyebrow: 'Capítulo 5 · Futuro',
     title: 'O próximo produto já está a caminho.',
-    body: 'Fusion AI e Giro IA estão em construção. O ecossistema ATS não para de crescer.',
+    body: 'Fusion AI e os assistentes Marte & Netuno estão em construção. O ecossistema ATS não para de crescer.',
     length: 1.3,
   },
 ];

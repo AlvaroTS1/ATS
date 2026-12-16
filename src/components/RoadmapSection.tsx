@@ -25,6 +25,8 @@ const roadmap: RoadmapItem[] = [
       'Reencontra — proteção familiar via QR',
       'Coffee Break — app publicado na Play Store',
       'Fusion Buy AI — assistente de compras',
+      'Comanda Certa — carteira digital e consumo por QR',
+      'EstoqueFácil — estoque e validade para o pequeno varejo',
     ],
   },
   {
@@ -36,7 +38,7 @@ const roadmap: RoadmapItem[] = [
     items: [
       'ANANKE — beta aberto no Android (APK); a caminho do Google Play',
       'Fusion AI — experiência de IA imersiva',
-      'Giro IA — automação inteligente de operações',
+      'Marte & Netuno — assistentes de IA por voz (Protocolo TITAN)',
       'Evolução contínua dos produtos ativos',
     ],
   },
