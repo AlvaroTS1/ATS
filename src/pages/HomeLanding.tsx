@@ -1,6 +1,6 @@
 import React, { Suspense, lazy, useEffect } from 'react';
 import Header from '../components/Header';
-import CoreExperience from '../components/experience/CoreExperience';
+import FilmExperience from '../components/film/FilmExperience';
 import MobileDock from '../components/MobileDock';
 
 /**
@@ -26,7 +26,6 @@ import MobileDock from '../components/MobileDock';
  * guarantees in practice: no spinner is a real fallback that is
  * essentially never hit, not a fallback that was skipped.
  */
-const ApresentacaoSection = lazy(() => import('../components/ApresentacaoSection'));
 const SolutionsSection = lazy(() => import('../components/SolutionsSection'));
 const ServicesSection = lazy(() => import('../components/ServicesSection'));
 const AppsDevSection = lazy(() => import('../components/AppsDevSection'));
@@ -51,7 +50,6 @@ const HomeLanding: React.FC = () => {
         ? (cb: () => void) => requestIdleCallback(cb, { timeout: 1500 })
         : (cb: () => void) => setTimeout(cb, 1500);
     scheduleIdle(() => {
-      void import('../components/ApresentacaoSection');
       void import('../components/SolutionsSection');
       void import('../components/ServicesSection');
       void import('../components/AppsDevSection');
@@ -69,16 +67,13 @@ const HomeLanding: React.FC = () => {
       <Header />
       <main className="relative z-10">
         {/*
-          ATS Core Experience: the cinematic opening (5 chapters, one 3D
-          world). Its copy is real DOM — the page's H1 lives in it — so no
-          screen-reader duplicate is needed any more. The previous opening
-          (`components/CinematicExperience.tsx`, the Guardian film) is kept
-          intact in the repository and can be restored by swapping this line.
+          Abertura = o filme da ATS (`components/film/FilmExperience.tsx`,
+          cenas em `film/film.config.ts`), com o H1 e os links em HTML real.
+          As aberturas anteriores continuam no repositório e voltam trocando
+          esta linha: `experience/CoreExperience` (mundo 3D de 5 capítulos) e
+          `CinematicExperience` (filme Guardian).
         */}
-        <CoreExperience />
-        <Suspense fallback={null}>
-          <ApresentacaoSection />
-        </Suspense>
+        <FilmExperience />
         <Suspense fallback={null}>
           <SolutionsSection />
         </Suspense>
