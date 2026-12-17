@@ -713,3 +713,8 @@ html.film-wide section[data-shot^='product:']:nth-of-type(even) [data-film-marke
 }
 /* Painel aberto no computador: centralizado, mais estreito. */
 html.film-wide section[data-open] [data-film-panel] { justify-content: center; align-items: center; }
+
+/* Chegada: o texto da abertura espera o robô ficar de pé. */
+[data-film-side='left'] { transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
+html.film-intro [data-film-side='left'] { opacity: 0 !important; transform: translateY(18px) !important; pointer-events: none; }
+html.film-intro [data-film-shade] { opacity: 0.25; }

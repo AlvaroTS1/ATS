@@ -41,6 +41,30 @@ const FilmLayer: React.FC = () => {
   const mode = useUniverse((s) => s.mode);
   const setFilmCover = useUniverse((s) => s.setFilmCover);
   const reduced = mode === 'static';
+  // Durante a chegada o texto da abertura sai de cena; volta quando o robô já está de pé.
+  const [heroText, setHeroText] = useState(false);
+  useEffect(() => {
+    if (!rising) return;
+    const t = window.setTimeout(() => setHeroText(true), 2600);
+    return () => window.clearTimeout(t);
+  }, [rising]);
+  useEffect(() => {
+    const root = document.documentElement;
+    const hold = enabled && !reduced && !heroText && window.scrollY < window.innerHeight * 0.3;
+    root.classList.toggle('film-intro', hold);
+    if (!hold) return;
+    const release = () => setHeroText(true);
+    // Quem rolar ou tocar não espera: o texto volta na hora.
+    window.addEventListener('scroll', release, { passive: true, once: true });
+    window.addEventListener('pointerdown', release, { once: true });
+    const safety = window.setTimeout(release, 16000);
+    return () => {
+      root.classList.remove('film-intro');
+      window.removeEventListener('scroll', release);
+      window.removeEventListener('pointerdown', release);
+      window.clearTimeout(safety);
+    };
+  }, [enabled, reduced, heroText]);
 
   const slots: Slot[] = Object.entries(film).map(([key, clip]) => ({ key: key as ShotKey, clip: clip! }));
 
@@ -231,7 +255,7 @@ const FilmLayer: React.FC = () => {
         );
       })}
       {/* Leitura: escurece embaixo, onde o texto entra, e as bordas. */}
-      <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#060709]/85 via-[#060709]/40 to-transparent" />
+      <div data-film-shade className="absolute inset-x-0 bottom-0 h-[45%] transition-opacity duration-1000 bg-gradient-to-t from-[#060709]/85 via-[#060709]/40 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_45%,rgba(6,7,9,0.7)_100%)]" />
     </div>
   );
