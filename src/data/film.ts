@@ -27,6 +27,7 @@ export const film: Partial<Record<ShotKey, FilmClip>> = {
   'product:fusion-buy': { file: 'fusion-buy', alt: 'No visor do robô, uma pessoa fotografa um produto e as opções são comparadas até sobrar a melhor escolha.' },
   'product:reencontra-familia': { file: 'reencontra-familia', alt: 'O robô projeta um parque: alguém escaneia o QR Code da pulseira de uma criança, os pais recebem a localização e a reencontram.' },
   'product:reencontra-business': { file: 'reencontra-business', alt: 'No visor do robô, um funcionário escaneia o QR Code da ferramenta e do notebook, e o registro vai para o painel do gestor.' },
+  'product:reencontra-food': { file: 'reencontra-food', alt: 'No visor do robô, o cliente escaneia o QR Code da mesa, o cardápio abre no celular e o pedido chega na cozinha.' },
   'product:estoque-facil': { file: 'estoque-facil', alt: 'No visor do robô, frutas perto da validade acendem um alerta e ganham desconto antes de virar perda.' },
   'product:coffee-break': { file: 'coffee-break', alt: 'O robô projeta um escritório: o funcionário pede o café pelo aplicativo e retira no balcão, sem fila.' },
 };
