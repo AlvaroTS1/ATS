@@ -20,6 +20,8 @@ const portraitQuery = '(orientation: portrait) and (max-width: 1024px)';
  */
 const FilmLayer: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
+  // Entrada: o raio cai sozinho ao abrir a página; no impacto entra o robô pousado.
+  const [introDone, setIntroDone] = useState(false);
   const [active, setActive] = useState<ShotKey | null>(null);
   const [near, setNear] = useState<Set<ShotKey>>(new Set());
   const videos = useRef(new Map<ShotKey, HTMLVideoElement>());
@@ -144,7 +146,22 @@ const FilmLayer: React.FC = () => {
               {clip.still ? (
                 <div className="film-still absolute inset-0">
                   <img src={src.poster} alt="" className="h-full w-full object-cover" decoding="async" fetchPriority={key === 'hero' ? 'high' : 'auto'} />
-                  {!reduced && (
+                  {clip.intro && !reduced && (
+                    <video
+                      src={`/filme/${clip.intro}.mp4`}
+                      poster={`/filme/${clip.intro}.webp`}
+                      muted
+                      playsInline
+                      autoPlay
+                      preload="auto"
+                      disablePictureInPicture
+                      onEnded={() => setIntroDone(true)}
+                      onError={() => setIntroDone(true)}
+                      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                      style={{ opacity: introDone ? 0 : 1 }}
+                    />
+                  )}
+                  {!reduced && (!clip.intro || introDone) && (
                     <>
                       <span className="film-shock" />
                       <span className="film-shock film-shock-2" />
