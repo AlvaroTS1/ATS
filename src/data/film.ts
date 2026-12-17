@@ -21,6 +21,11 @@ export const film: Partial<Record<ShotKey, FilmClip>> = {
   'product:ananke': { file: 'ananke', alt: 'No visor do robô, uma cidade sem sinal de celular; as mensagens passam de pessoa em pessoa até o socorro.' },
   'product:ats-mei': { file: 'ats-mei', alt: 'O robô projeta a bancada de um pequeno empreendedor e a declaração anual conferida, pronta para enviar.' },
   'product:ats-capital': { file: 'ats-capital', alt: 'No visor do robô, as receitas do mês viram um cálculo explicado e um recibo arquivado.' },
+  'product:fusion-buy': { file: 'fusion-buy', alt: 'No visor do robô, uma pessoa fotografa um produto e as opções são comparadas até sobrar a melhor escolha.' },
+  'product:reencontra-familia': { file: 'reencontra-familia', alt: 'O robô projeta um parque: alguém escaneia o QR Code da pulseira de uma criança, os pais recebem a localização e a reencontram.' },
+  'product:reencontra-business': { file: 'reencontra-business', alt: 'No visor do robô, um funcionário escaneia o QR Code da ferramenta e do notebook, e o registro vai para o painel do gestor.' },
+  'product:estoque-facil': { file: 'estoque-facil', alt: 'No visor do robô, frutas perto da validade acendem um alerta e ganham desconto antes de virar perda.' },
+  'product:coffee-break': { file: 'coffee-break', alt: 'O robô projeta um escritório: o funcionário pede o café pelo aplicativo e retira no balcão, sem fila.' },
 };
 
 export const filmSrc = (c: FilmClip) => ({ video: `/filme/${c.file}.mp4`, poster: `/filme/${c.file}.webp` });
