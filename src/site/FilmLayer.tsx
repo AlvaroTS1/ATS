@@ -8,7 +8,11 @@ interface Slot {
   clip: FilmClip;
 }
 
-/** O filme é vertical: entra em tela em pé (celular e tablet em retrato). */
+/**
+ * O filme é vertical. Em pé (celular, tablet em retrato) ocupa a tela inteira; em tela larga
+ * (computador) fica numa janela central em pé, com o próprio quadro ampliado e desfocado
+ * preenchendo as laterais. Mesmos arquivos nos dois casos: nenhum vídeo extra.
+ */
 const portraitQuery = '(orientation: portrait) and (max-width: 1024px)';
 
 /**
@@ -20,6 +24,7 @@ const portraitQuery = '(orientation: portrait) and (max-width: 1024px)';
  */
 const FilmLayer: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
+  const [wide, setWide] = useState(false);
   // Entrada: o raio cai sozinho ao abrir a página; no impacto entra o robô pousado.
   const [introDone, setIntroDone] = useState(false);
   // Depois do impacto, o robô se levanta (o vídeo para no último quadro, de pé).
@@ -41,7 +46,10 @@ const FilmLayer: React.FC = () => {
 
   useEffect(() => {
     const mq = window.matchMedia(portraitQuery);
-    const on = () => setEnabled(mq.matches && !new URLSearchParams(window.location.search).has('sem-filme'));
+    const on = () => {
+      setEnabled(!new URLSearchParams(window.location.search).has('sem-filme'));
+      setWide(!mq.matches);
+    };
     on();
     mq.addEventListener('change', on);
     return () => mq.removeEventListener('change', on);
@@ -53,6 +61,7 @@ const FilmLayer: React.FC = () => {
       return;
     }
     document.documentElement.classList.add('film-on');
+    document.documentElement.classList.toggle('film-wide', wide);
     let raf = 0;
     let tiltX = 0;
     let tiltY = 0;
@@ -124,10 +133,10 @@ const FilmLayer: React.FC = () => {
       window.removeEventListener('deviceorientation', onTilt);
       ro.disconnect();
       setFilmCover(false);
-      document.documentElement.classList.remove('film-on');
+      document.documentElement.classList.remove('film-on', 'film-wide');
       for (const s of sections) s.el.style.removeProperty('--p');
     };
-  }, [enabled, reduced, setFilmCover]);
+  }, [enabled, wide, reduced, setFilmCover]);
 
   if (!enabled) return null;
 
@@ -143,12 +152,13 @@ const FilmLayer: React.FC = () => {
             style={{ opacity: active === key ? 1 : 0 }}
             data-film-clip={clip.file}
           >
+            {wide && <img src={src.poster} alt="" aria-hidden className="film-wide-bg" decoding="async" loading="lazy" />}
             <div
               ref={(el) => {
                 if (el) frames.current.set(key, el);
                 else frames.current.delete(key);
               }}
-              className="absolute inset-0 will-change-transform"
+              className={wide ? 'film-wide-frame will-change-transform' : 'absolute inset-0 will-change-transform'}
             >
               {clip.still ? (
                 <div className={`film-still absolute inset-0 ${clip.intro && introDone && !reduced ? 'film-impact' : ''}`}>

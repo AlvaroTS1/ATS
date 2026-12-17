@@ -642,3 +642,74 @@ html.film-modal header { visibility: hidden; }
   }
 }
 
+
+/* ── Filme em tela larga (computador): janela central em pé + laterais desfocadas ──────── */
+.film-wide-bg {
+  position: absolute;
+  inset: -6%;
+  width: 112%;
+  height: 112%;
+  object-fit: cover;
+  filter: blur(42px) saturate(1.2) brightness(0.42);
+  pointer-events: none;
+}
+.film-wide-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: min(100vh, 177.78vw);
+  aspect-ratio: 9 / 16;
+  margin-top: calc(min(100vh, 177.78vw) / -2);
+  margin-left: calc(min(100vh, 177.78vw) * 9 / 16 / -2);
+  overflow: hidden;
+  border-left: 1px solid rgba(120, 190, 255, 0.25);
+  border-right: 1px solid rgba(120, 190, 255, 0.25);
+  box-shadow: 0 0 80px -10px rgba(46, 139, 255, 0.45);
+}
+.film-wide-frame .film-shock { width: 120%; height: 34%; }
+/* O texto fica fora da janela, nas laterais. --fw = largura da janela; --side = cada lateral. */
+html.film-wide {
+  --fw: min(100vh * 9 / 16, 100vw);
+  --side: calc((100vw - var(--fw)) / 2);
+  --pw: min(30rem, calc(var(--side) - 4rem));
+}
+html.film-wide [data-shot]:not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) { padding-inline: 0; }
+html.film-wide [data-shot]:not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) > div:not([aria-hidden]) {
+  max-width: none;
+  margin-inline: 0;
+  display: block;
+}
+html.film-wide [data-shot]:not([data-shot='differentials']):not([data-shot='contact']) [data-hud],
+html.film-wide [data-film-side='left'] {
+  width: var(--pw);
+  max-width: none;
+  margin-left: calc(var(--side) - var(--pw) - 2rem);
+}
+html.film-wide [data-film-side='right'] {
+  width: var(--pw);
+  max-width: none;
+  margin-left: calc(var(--side) + var(--fw) + 2rem);
+}
+html.film-wide [data-film-side] h1 { font-size: clamp(2rem, 3.4vw, 3.4rem); }
+html.film-wide [data-film-side] .sm\:flex-row { flex-direction: column; align-items: stretch; }
+/* Índice do ecossistema por cima da janela: fundo escuro para leitura. */
+html.film-wide [data-shot='ecosystem'] > div:not([aria-hidden]) {
+  position: relative;
+  border-radius: 1.5rem;
+  padding: 2rem;
+  background: rgba(6, 8, 12, 0.72);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 190, 255, 0.18);
+}
+html.film-wide section[data-shot^='product:'] [data-film-marker] {
+  width: var(--pw);
+  margin-inline: 0;
+  margin-left: calc(var(--side) - var(--pw) - 2rem);
+  top: 60vh;
+}
+html.film-wide section[data-shot^='product:']:nth-of-type(even) [data-film-marker] {
+  margin-left: calc(var(--side) + var(--fw) + 2rem);
+}
+/* Painel aberto no computador: centralizado, mais estreito. */
+html.film-wide section[data-open] [data-film-panel] { justify-content: center; align-items: center; }

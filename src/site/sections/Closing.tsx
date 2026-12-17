@@ -11,7 +11,7 @@ export const Final: React.FC = () => (
   <section id="entrar" data-shot="final" className="relative flex min-h-[100svh] items-end px-5 pb-24 pt-[48svh] sm:px-8 lg:items-center lg:py-32" aria-labelledby="final-titulo">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#060709] via-[#060709]/85 to-transparent lg:hidden" />
     <div className="relative mx-auto w-full max-w-7xl lg:flex lg:justify-end">
-      <div className="max-w-lg">
+      <div data-film-side="right" className="max-w-lg">
         <Eyebrow>Entre no ecossistema</Eyebrow>
         <h2 id="final-titulo" className="mt-4 text-3xl font-semibold leading-tight tracking-[-0.01em] text-white sm:text-5xl">
           Escolha um produto e comece hoje.

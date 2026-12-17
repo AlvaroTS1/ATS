@@ -13,7 +13,7 @@ const Hero: React.FC = () => (
   <section id="inicio" data-shot="hero" className="relative flex min-h-[100svh] flex-col justify-end px-5 pb-[max(6rem,env(safe-area-inset-bottom))] pt-24 sm:px-8 [@media(max-height:520px)]:pt-20 lg:justify-center lg:pb-24">
     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-gradient-to-t from-[#060709] via-[#060709]/85 to-transparent lg:hidden" />
     <div className="relative mx-auto w-full max-w-7xl">
-      <div className="max-w-xl lg:max-w-[34rem] animate-[rise_1.1s_cubic-bezier(.2,.7,.2,1)_both]">
+      <div data-film-side="left" className="max-w-xl lg:max-w-[34rem] animate-[rise_1.1s_cubic-bezier(.2,.7,.2,1)_both]">
         <Eyebrow>ATS Sistemas de Automações</Eyebrow>
         <h1 className="mt-4 text-[2.35rem] font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:text-6xl [@media(max-height:520px)]:text-[2rem]">
           Engenharia de software
