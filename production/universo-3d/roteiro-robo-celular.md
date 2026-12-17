@@ -1,6 +1,6 @@
 # Filme do robô ATS — versão celular primeiro (9:16)
 
-Protagonista: o robô oficial da ATS (arte do ATS Trader, `references/ats-trader-robo-referencia.png`): armadura grafite, costuras azul-elétrico, visor, "ATS" no peito. Nada inventado além dele.
+Protagonista: o robô da ATS do vídeo de referência do Alvaro (`references/video-robos/robos-ats-original.mp4`, recorte `robo-ats-azul.png`): armadura azul-escura e cromada, reator triangular azul no peito, olhos azuis, "ATS" azul no peito. Cenário: o hangar do mesmo vídeo (`ambiente-hangar.png`), com feixe de luz e plataforma circular. Mesma família do robô do ATS Trader. Nada inventado além deles.
 Formato: vertical 9:16, Seedance 2.5 (completo nos momentos de impacto, Flash nas passagens), trechos de 5 s encadeados por primeiro/último quadro. No site, a rolagem controla o filme e o texto de cada produto entra por cima quando ele aparece.
 
 | Trecho | Plano | Texto na tela (do catálogo) |
