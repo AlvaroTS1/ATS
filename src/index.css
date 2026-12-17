@@ -403,3 +403,49 @@ html.film-on [data-shot] :is(h1, h2) {
   html.film-on [data-hud],
   html.film-on [data-hud] > * { opacity: 1; transform: none; }
 }
+
+/* Abertura: o quadro do pouso ganha o impacto em tempo real. A onda nasce no ponto de contato
+   (≈ 78% da altura) e se repete devagar; as faíscas sobem em camadas. */
+.film-shock {
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  width: 120vw;
+  height: 30vw;
+  border-radius: 50%;
+  border: 2px solid rgba(120, 190, 255, 0.85);
+  box-shadow: 0 0 30px rgba(46, 139, 255, 0.9), inset 0 0 30px rgba(46, 139, 255, 0.6);
+  transform: translate(-50%, -50%) scale(0.05);
+  opacity: 0;
+  animation: film-shock 3.6s cubic-bezier(0.15, 0.7, 0.3, 1) 0.4s infinite;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.film-shock-2 { animation-delay: 2.2s; }
+@keyframes film-shock {
+  0% { transform: translate(-50%, -50%) scale(0.05); opacity: 0; }
+  8% { opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1.6); opacity: 0; }
+}
+.film-sparks {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 20% 80%, #bfe0ff, transparent),
+    radial-gradient(1.5px 1.5px at 35% 70%, #8fc6ff, transparent),
+    radial-gradient(2px 2px at 62% 76%, #d6ecff, transparent),
+    radial-gradient(1.5px 1.5px at 78% 68%, #8fc6ff, transparent),
+    radial-gradient(1px 1px at 48% 62%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 86% 82%, #bfe0ff, transparent),
+    radial-gradient(1px 1px at 12% 66%, #ffffff, transparent);
+  background-size: 100% 100%;
+  animation: film-sparks 4s linear infinite;
+  mix-blend-mode: screen;
+  opacity: 0.9;
+  pointer-events: none;
+}
+@keyframes film-sparks {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.95; }
+  100% { transform: translateY(-38vh); opacity: 0; }
+}

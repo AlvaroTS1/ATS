@@ -141,7 +141,18 @@ const FilmLayer: React.FC = () => {
               }}
               className="absolute inset-0 will-change-transform"
             >
-              {reduced || !load ? (
+              {clip.still ? (
+                <div className="film-still absolute inset-0">
+                  <img src={src.poster} alt="" className="h-full w-full object-cover" decoding="async" fetchPriority={key === 'hero' ? 'high' : 'auto'} />
+                  {!reduced && (
+                    <>
+                      <span className="film-shock" />
+                      <span className="film-shock film-shock-2" />
+                      <span className="film-sparks" />
+                    </>
+                  )}
+                </div>
+              ) : reduced || !load ? (
                 <img src={load || reduced ? src.poster : undefined} alt="" className="h-full w-full object-cover" decoding="async" />
               ) : (
                 <video

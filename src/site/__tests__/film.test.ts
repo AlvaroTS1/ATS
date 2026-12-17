@@ -10,10 +10,13 @@ describe('filme do robô', () => {
   it('cada trecho mapeado tem vídeo e capa, e é leve para o celular', () => {
     for (const clip of Object.values(film)) {
       const { video, poster } = filmSrc(clip!);
-      const v = path.join(pub, video);
-      expect(fs.existsSync(v), video).toBe(true);
       expect(fs.existsSync(path.join(pub, poster)), poster).toBe(true);
-      expect(fs.statSync(v).size, video).toBeLessThan(2_000_000);
+      expect(fs.statSync(path.join(pub, poster)).size, poster).toBeLessThan(200_000);
+      if (!clip!.still) {
+        const v = path.join(pub, video);
+        expect(fs.existsSync(v), video).toBe(true);
+        expect(fs.statSync(v).size, video).toBeLessThan(2_000_000);
+      }
       expect(clip!.alt.length).toBeGreaterThan(20);
     }
   });

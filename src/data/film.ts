@@ -11,9 +11,12 @@ export interface FilmClip {
   file: string;
   /** Descrição para quem não vê o vídeo (o vídeo em si é decorativo). */
   alt: string;
+  /** Quadro parado com efeitos em tempo real (onda de choque, faíscas) no lugar do vídeo. */
+  still?: boolean;
 }
 
 export const film: Partial<Record<ShotKey, FilmClip>> = {
+  hero: { file: 'pouso', still: true, alt: 'O robô ATS acaba de pousar no hangar; uma onda de luz azul se espalha pelo chão.' },
   about: { file: 'capacete', alt: 'Visão de dentro do capacete do robô ATS, com o painel holográfico azul ligando.' },
   ecosystem: { file: 'holograma', alt: 'O robô ATS projeta na palma da mão o holograma de um aplicativo.' },
   'product:comanda-certa': { file: 'comanda-certa', alt: 'No visor do robô, um bar à noite: o cliente mostra o QR Code no celular e é servido, sem ficha de papel.' },
@@ -28,4 +31,4 @@ export const film: Partial<Record<ShotKey, FilmClip>> = {
   'product:coffee-break': { file: 'coffee-break', alt: 'O robô projeta um escritório: o funcionário pede o café pelo aplicativo e retira no balcão, sem fila.' },
 };
 
-export const filmSrc = (c: FilmClip) => ({ video: `/filme/${c.file}.mp4`, poster: `/filme/${c.file}.webp` });
+export const filmSrc = (c: FilmClip) => ({ video: c.still ? '' : `/filme/${c.file}.mp4`, poster: `/filme/${c.file}.webp` });
