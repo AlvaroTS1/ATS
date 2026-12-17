@@ -586,3 +586,59 @@ html.film-on section[data-shot^='product:'] {
 html.film-modal [data-whatsapp-float],
 html.film-modal #conteudo ~ * { visibility: hidden; }
 html.film-modal header { visibility: hidden; }
+
+/* Impacto da abertura: clarão, tremor, fumaça densa que sobe e se abre; o robô surge por trás. */
+.film-impact { animation: film-shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+@keyframes film-shake {
+  10%, 90% { transform: translate3d(-2px, 1px, 0); }
+  20%, 80% { transform: translate3d(4px, -2px, 0); }
+  30%, 50%, 70% { transform: translate3d(-7px, 3px, 0); }
+  40%, 60% { transform: translate3d(7px, -3px, 0); }
+}
+.film-impact .film-still-img { animation: film-reveal 3.6s cubic-bezier(0.3, 0.6, 0.2, 1) 0.3s both; }
+@keyframes film-reveal {
+  0% { opacity: 0; filter: brightness(0.25) blur(6px); transform: scale(1.06); }
+  35% { opacity: 0.55; filter: brightness(0.5) blur(3px); }
+  100% { opacity: 1; filter: none; transform: none; }
+}
+.film-flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 74%, rgba(230, 244, 255, 0.95), rgba(46, 139, 255, 0.5) 35%, transparent 70%);
+  animation: film-flash 0.7s ease-out both;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+@keyframes film-flash { 0% { opacity: 1; } 100% { opacity: 0; } }
+.film-smoke {
+  position: absolute;
+  left: 50%;
+  top: 74%;
+  width: 150vw;
+  height: 75vh;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side at 35% 55%, rgba(190, 210, 235, 0.9), transparent),
+    radial-gradient(closest-side at 65% 45%, rgba(160, 185, 215, 0.88), transparent),
+    radial-gradient(closest-side at 50% 62%, rgba(95, 120, 150, 0.95), transparent 85%);
+  filter: blur(18px);
+  z-index: 2;
+  transform: translate(-50%, -50%) scale(0.2);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: film-smoke 4.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.film-smoke-2 { animation-duration: 5.2s; animation-delay: 0.12s; --dx: -18vw; --dy: -16vh; }
+.film-smoke-3 { animation-duration: 5.8s; animation-delay: 0.25s; --dx: 20vw; --dy: -22vh; }
+.film-smoke-4 { animation-duration: 6.6s; animation-delay: 0.4s; --dx: 0vw; --dy: -34vh; }
+@keyframes film-smoke {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.2); }
+  10% { opacity: 1; }
+  55% { opacity: 0.9; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 0vw)), calc(-50% + var(--dy, -10vh))) scale(1.5);
+  }
+}
+

@@ -144,8 +144,17 @@ const FilmLayer: React.FC = () => {
               className="absolute inset-0 will-change-transform"
             >
               {clip.still ? (
-                <div className="film-still absolute inset-0">
-                  <img src={src.poster} alt="" className="h-full w-full object-cover" decoding="async" fetchPriority={key === 'hero' ? 'high' : 'auto'} />
+                <div className={`film-still absolute inset-0 ${clip.intro && introDone && !reduced ? 'film-impact' : ''}`}>
+                  <img src={src.poster} alt="" className="film-still-img h-full w-full object-cover" decoding="async" fetchPriority={key === 'hero' ? 'high' : 'auto'} />
+                  {clip.intro && introDone && !reduced && (
+                    <>
+                      <span className="film-flash" />
+                      <span className="film-smoke film-smoke-1" />
+                      <span className="film-smoke film-smoke-2" />
+                      <span className="film-smoke film-smoke-3" />
+                      <span className="film-smoke film-smoke-4" />
+                    </>
+                  )}
                   {clip.intro && !reduced && (
                     <video
                       src={`/filme/${clip.intro}.mp4`}
@@ -157,11 +166,11 @@ const FilmLayer: React.FC = () => {
                       disablePictureInPicture
                       onEnded={() => setIntroDone(true)}
                       onError={() => setIntroDone(true)}
-                      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-500"
+                      className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[2600ms] delay-500 ease-in"
                       style={{ opacity: introDone ? 0 : 1 }}
                     />
                   )}
-                  {!reduced && (!clip.intro || introDone) && (
+                  {!reduced && !clip.calm && (!clip.intro || introDone) && (
                     <>
                       <span className="film-shock" />
                       <span className="film-shock film-shock-2" />

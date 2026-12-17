@@ -15,6 +15,8 @@ export interface FilmClip {
   still?: boolean;
   /** Vídeo de entrada que toca sozinho ao abrir a página, antes do quadro parado. */
   intro?: string;
+  /** Quadro calmo: sem onda de choque nem faíscas (fechamento). */
+  calm?: boolean;
 }
 
 export const film: Partial<Record<ShotKey, FilmClip>> = {
@@ -33,6 +35,7 @@ export const film: Partial<Record<ShotKey, FilmClip>> = {
   'product:reencontra-food': { file: 'reencontra-food', alt: 'No visor do robô, o cliente escaneia o QR Code da mesa, o cardápio abre no celular e o pedido chega na cozinha.' },
   'product:estoque-facil': { file: 'estoque-facil', alt: 'No visor do robô, frutas perto da validade acendem um alerta e ganham desconto antes de virar perda.' },
   'product:coffee-break': { file: 'coffee-break', alt: 'O robô projeta um escritório: o funcionário pede o café pelo aplicativo e retira no balcão, sem fila.' },
+  final: { file: 'fechamento', still: true, calm: true, alt: 'O robô ATS estende a mão e projeta no ar o holograma da marca A da ATS.' },
 };
 
 export const filmSrc = (c: FilmClip) => ({ video: c.still ? '' : `/filme/${c.file}.mp4`, poster: `/filme/${c.file}.webp` });
