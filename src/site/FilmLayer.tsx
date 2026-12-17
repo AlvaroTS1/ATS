@@ -22,6 +22,13 @@ const FilmLayer: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
   // Entrada: o raio cai sozinho ao abrir a página; no impacto entra o robô pousado.
   const [introDone, setIntroDone] = useState(false);
+  // Depois do impacto, o robô se levanta (o vídeo para no último quadro, de pé).
+  const [rising, setRising] = useState(false);
+  useEffect(() => {
+    if (!introDone) return;
+    const t = window.setTimeout(() => setRising(true), 2300);
+    return () => window.clearTimeout(t);
+  }, [introDone]);
   const [active, setActive] = useState<ShotKey | null>(null);
   const [near, setNear] = useState<Set<ShotKey>>(new Set());
   const videos = useRef(new Map<ShotKey, HTMLVideoElement>());
@@ -168,6 +175,20 @@ const FilmLayer: React.FC = () => {
                       onError={() => setIntroDone(true)}
                       className="absolute inset-0 h-full w-full object-cover transition-opacity duration-[2600ms] delay-500 ease-in"
                       style={{ opacity: introDone ? 0 : 1 }}
+                    />
+                  )}
+                  {clip.after && introDone && !reduced && (
+                    <video
+                      src={`/filme/${clip.after}.mp4`}
+                      muted
+                      playsInline
+                      preload="auto"
+                      disablePictureInPicture
+                      ref={(el) => {
+                        if (el && rising && el.paused && !el.ended) void el.play().catch(() => undefined);
+                      }}
+                      className="absolute inset-0 z-[1] h-full w-full object-cover transition-opacity duration-700"
+                      style={{ opacity: rising ? 1 : 0 }}
                     />
                   )}
                   {!reduced && !clip.calm && (!clip.intro || introDone) && (
