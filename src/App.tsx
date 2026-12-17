@@ -2,7 +2,6 @@ import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import HomeLanding from './pages/HomeLanding';
 import ScrollToHash from './components/ScrollToHash';
-import { WaitlistProvider } from './components/WaitlistProvider';
 import WhatsAppButton from './components/WhatsAppButton';
 
 // A different ROUTE, never rendered alongside HomeLanding — these have no
@@ -15,7 +14,7 @@ const TermsOfUse = lazy(() => import('./pages/TermsOfUse'));
 
 function App() {
   return (
-    <WaitlistProvider>
+    <>
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<HomeLanding />} />
@@ -38,7 +37,7 @@ function App() {
         <Route path="*" element={<HomeLanding />} />
       </Routes>
       <WhatsAppButton />
-    </WaitlistProvider>
+    </>
   );
 }
 

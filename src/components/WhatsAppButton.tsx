@@ -8,19 +8,21 @@ export const WhatsAppIcon = ({ className = 'w-6 h-6' }: { className?: string }) 
 
 /** Botão flutuante: abre conversa com a IA comercial da ATS no WhatsApp. */
 const WhatsAppButton = () => (
+  <aside aria-label="Atendimento">
   <a
     href={whatsappLink()}
     target="_blank"
     rel="noopener noreferrer"
     aria-label="Conversar com a ATS no WhatsApp"
     title="Fale com a ATS no WhatsApp"
-    className="fixed bottom-24 right-4 md:bottom-5 md:right-5 z-[60] isolate group flex items-center gap-2 rounded-full bg-[#25D366] text-white shadow-[0_0_24px_rgba(37,211,102,0.45)] hover:shadow-[0_0_36px_rgba(37,211,102,0.7)] hover:brightness-110 active:scale-95 transition-all duration-300 p-3.5 md:pl-4 md:pr-5"
+    className="fixed right-4 md:right-5 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[60] isolate group flex items-center gap-2 rounded-full bg-[#25D366] text-white shadow-[0_0_24px_rgba(37,211,102,0.45)] hover:shadow-[0_0_36px_rgba(37,211,102,0.7)] hover:brightness-110 active:scale-95 transition-all duration-300 p-3.5 md:pl-4 md:pr-5"
   >
     {/* pulso suave para chamar atenção enquanto acompanha a rolagem */}
     <span aria-hidden="true" className="absolute inset-0 -z-10 rounded-full bg-[#25D366] opacity-40 animate-ping motion-reduce:hidden" />
     <WhatsAppIcon className="w-6 h-6 md:w-5 md:h-5" />
     <span className="hidden md:inline text-sm font-bold tracking-wide">WhatsApp</span>
   </a>
+  </aside>
 );
 
 export default WhatsAppButton;

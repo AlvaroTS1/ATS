@@ -330,17 +330,9 @@ button {
 }
 
 
-/* ---- Identidade sóbria: títulos serifados, sem brilhos neon ---- */
-h1, h2, h3 {
-  font-family: "Source Serif 4", Georgia, serif !important;
-  font-weight: 600 !important;
-  letter-spacing: -0.015em;
+/* Universo ATS — entrada do texto da abertura */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
 }
-h4, h5, h6 { letter-spacing: -0.005em; }
-/* remove halos/neon decorativos (sombras coloridas com blur em volta) */
-[class*="shadow-[0_0_"], [class*="hover:shadow-[0_0_"], [class*="shadow-[0_10px_30px"], [class*="shadow-[0_6px_24px"] {
-  box-shadow: none !important;
-}
-[class*="drop-shadow-["] { filter: none !important; }
-/* cena 3D do topo em tons neutros (mantém o efeito, tira o azul neon) */
-.core-stage > canvas, .core-stage > .core-poster { filter: saturate(0.25) brightness(0.95) contrast(1.05); }
+html { scroll-padding-top: 4.5rem; }
