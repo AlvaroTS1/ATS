@@ -16,7 +16,7 @@ const portraitQuery = '(orientation: portrait) and (max-width: 1024px)';
  * trecho; a posição dentro da seção vira o tempo do vídeo (rolar para trás volta o filme).
  * Profundidade: o quadro avança em escala com a rolagem e desloca com a inclinação do aparelho,
  * e a cena 3D continua por trás nas seções sem trecho. Com movimento reduzido, mostra só a capa.
- * Só os trechos atual e seguinte são baixados.
+ * Só os trechos atual e seguinte são baixados (o anterior fica no cache do navegador).
  */
 const FilmLayer: React.FC = () => {
   const [enabled, setEnabled] = useState(false);
@@ -71,7 +71,7 @@ const FilmLayer: React.FC = () => {
       setActive(key);
       setFilmCover(key !== null);
       const want = new Set<ShotKey>();
-      if (i >= 0) for (const s of sections.slice(Math.max(0, i - 1), i + 3)) if (film[s.key]) want.add(s.key);
+      if (i >= 0) for (const s of sections.slice(i, i + 2)) if (film[s.key]) want.add(s.key);
       setNear((prev) => (prev.size === want.size && [...want].every((k) => prev.has(k)) ? prev : want));
       if (!cur || !key) return;
 

@@ -24,6 +24,7 @@ export const film: Partial<Record<ShotKey, FilmClip>> = {
   'product:ananke': { file: 'ananke', alt: 'No visor do robô, uma cidade sem sinal de celular; as mensagens passam de pessoa em pessoa até o socorro.' },
   'product:ats-mei': { file: 'ats-mei', alt: 'O robô projeta a bancada de um pequeno empreendedor e a declaração anual conferida, pronta para enviar.' },
   'product:ats-capital': { file: 'ats-capital', alt: 'No visor do robô, as receitas do mês viram um cálculo explicado e um recibo arquivado.' },
+  'product:marte-netuno': { file: 'marte-netuno', alt: 'No visor do robô, duas esferas de energia, uma laranja e uma azul, giram dentro do escudo hexagonal do Protocolo TITAN.' },
   'product:fusion-buy': { file: 'fusion-buy', alt: 'No visor do robô, uma pessoa fotografa um produto e as opções são comparadas até sobrar a melhor escolha.' },
   'product:reencontra-familia': { file: 'reencontra-familia', alt: 'O robô projeta um parque: alguém escaneia o QR Code da pulseira de uma criança, os pais recebem a localização e a reencontram.' },
   'product:reencontra-business': { file: 'reencontra-business', alt: 'No visor do robô, um funcionário escaneia o QR Code da ferramenta e do notebook, e o registro vai para o painel do gestor.' },
