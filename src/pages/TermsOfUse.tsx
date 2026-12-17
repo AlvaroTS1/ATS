@@ -29,9 +29,8 @@ const TermsOfUse: React.FC = () => {
       <LegalSection title="1. Objeto">
         <p>
           Este site tem caráter informativo e apresenta a ATS Sistemas de
-          Automações e o seu ecossistema de produtos (como Reencontra, Fusion
-          Buy AI e Coffee Break), além de permitir o contato com a empresa e o
-          cadastro em listas de espera de novos lançamentos.
+          Automações e o seu ecossistema de produtos (como Comanda Certa, VOTRIX,
+          ANANKE, ATS MEI e Fusion Buy), além de permitir o contato com a empresa.
         </p>
       </LegalSection>
 
