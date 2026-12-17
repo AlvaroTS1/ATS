@@ -34,3 +34,4 @@ dist-ssr
 
 # Cinematic production: raw Dreamina downloads stay local
 production/*/raw/
+production/universo-3d/clay/*.blend*
