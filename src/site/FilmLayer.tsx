@@ -43,11 +43,12 @@ const FilmLayer: React.FC = () => {
   const reduced = mode === 'static';
   // Durante a chegada o texto da abertura sai de cena; volta quando o robô já está de pé.
   const [heroText, setHeroText] = useState(false);
+  const heroAfter = Boolean(film.hero?.after);
   useEffect(() => {
-    if (!rising) return;
-    const t = window.setTimeout(() => setHeroText(true), 2600);
+    if (heroAfter ? !rising : !introDone) return;
+    const t = window.setTimeout(() => setHeroText(true), heroAfter ? 2600 : 200);
     return () => window.clearTimeout(t);
-  }, [rising]);
+  }, [rising, introDone, heroAfter]);
   useEffect(() => {
     const root = document.documentElement;
     const hold = enabled && !reduced && !heroText && window.scrollY < window.innerHeight * 0.3;
@@ -185,9 +186,9 @@ const FilmLayer: React.FC = () => {
               className={wide ? 'film-wide-frame will-change-transform' : 'absolute inset-0 will-change-transform'}
             >
               {clip.still ? (
-                <div className={`film-still absolute inset-0 ${clip.intro && introDone && !reduced ? 'film-impact' : ''}`}>
+                <div className={`film-still absolute inset-0 ${clip.intro && clip.after && introDone && !reduced ? 'film-impact' : ''}`}>
                   <img src={src.poster} alt="" className="film-still-img h-full w-full object-cover" decoding="async" fetchPriority={key === 'hero' ? 'high' : 'auto'} />
-                  {clip.intro && introDone && !reduced && (
+                  {clip.intro && clip.after && introDone && !reduced && (
                     <>
                       <span className="film-flash" />
                       <span className="film-smoke film-smoke-1" />
@@ -225,7 +226,7 @@ const FilmLayer: React.FC = () => {
                       style={{ opacity: rising ? 1 : 0 }}
                     />
                   )}
-                  {!reduced && !clip.calm && (!clip.intro || introDone) && (
+                  {!reduced && !clip.calm && !clip.intro && (
                     <>
                       <span className="film-shock" />
                       <span className="film-shock film-shock-2" />

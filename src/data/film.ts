@@ -22,7 +22,7 @@ export interface FilmClip {
 }
 
 export const film: Partial<Record<ShotKey, FilmClip>> = {
-  hero: { file: 'pouso', still: true, intro: 'chegada', after: 'levantar', alt: 'Algo rasga o céu e estoura a claraboia: é o robô ATS, que desce voando e pousa com impacto no hangar, entre fumaça.' },
+  hero: { file: 'pouso', still: true, intro: 'chegada', alt: 'O robô ATS desce voando pelo feixe de luz do hangar, pousa com impacto entre faíscas e fumaça e se levanta imponente.' },
   about: { file: 'capacete', alt: 'Visão de dentro do capacete do robô ATS, com o painel holográfico azul ligando.' },
   ecosystem: { file: 'holograma', alt: 'O robô ATS projeta na palma da mão o holograma de um aplicativo.' },
   'product:comanda-certa': { file: 'comanda-certa', alt: 'No visor do robô, um bar à noite: o cliente mostra o QR Code no celular e é servido, sem ficha de papel.' },
