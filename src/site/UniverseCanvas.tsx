@@ -146,7 +146,7 @@ const UniverseCanvas: React.FC = () => {
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_38%,#1a2027_0%,#0b0d10_45%,#060709_75%)]" />
       <div className="absolute inset-x-0 bottom-0 h-[45vh] bg-[linear-gradient(transparent,rgba(143,163,182,0.05)),repeating-linear-gradient(90deg,rgba(143,163,182,0.06)_0_1px,transparent_1px_72px)] [mask-image:linear-gradient(transparent,black)]" />
       <div className={`absolute left-1/2 top-[30%] -translate-x-1/2 -translate-y-1/2 text-[#c3c9d0] transition-opacity duration-1000 sm:top-[42%] ${ready ? 'opacity-0' : 'opacity-25'}`}>
-        <AtsMark className="h-40 w-40 drop-shadow-[0_0_40px_rgba(50,240,140,0.25)] sm:h-56 sm:w-56" />
+        <AtsMark className="h-40 w-40 drop-shadow-[0_0_40px_rgba(46,139,255,0.35)] sm:h-56 sm:w-56" />
       </div>
       <canvas ref={canvasRef} className={`absolute inset-0 h-full w-full transition-opacity duration-[1400ms] ${ready ? 'opacity-100' : 'opacity-0'}`} />
       {/* Vinheta: segura o contraste do texto em cima da cena. */}

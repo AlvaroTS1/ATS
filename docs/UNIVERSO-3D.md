@@ -1,9 +1,9 @@
 # Universo ATS — direção de arte, roteiro e arquitetura
 
 ## Conceito
-O site é uma visita guiada a um único espaço 3D: o **núcleo ATS** (a marca extrudada em metal, com os "olhos" verdes #32F08C) no centro, uma **treliça de engenharia** em construção logo atrás e, ao fundo, o **anel do ecossistema**, onde cada produto é um artefato com forma e cor próprias sobre um pedestal comum. Os raios que ligam os artefatos ao farol central representam a engenharia compartilhada, **não** uma integração entre produtos (os produtos são independentes, e o FAQ diz isso).
+O site é uma visita guiada a um único espaço 3D: a **esfera ATS** (placas de metal escuro, frestas e núcleo de energia azuis, "ATS" na frente — o símbolo do filme original) no centro, uma **treliça de engenharia** em construção logo atrás e, ao fundo, o **anel do ecossistema**, onde cada produto é um artefato com forma e cor próprias sobre um pedestal comum. Os raios que ligam os artefatos ao farol central representam a engenharia compartilhada, **não** uma integração entre produtos (os produtos são independentes, e o FAQ diz isso).
 
-Paleta: preto-grafite (#060709 → #0c0e11), metal frio (#c3c9d0 / #d3d8de), texto #e8ecef / #b9c2cb, verde ATS #32F08C só nos olhos da marca e um acento por produto (`src/data/products.ts`). Tipografia IBM Plex Sans / Mono. Movimento lento e amortecido; nada pisca, nada conta regressivamente.
+Paleta: preto-grafite (#060709 → #0c0e11), metal frio (#c3c9d0 / #d3d8de), texto #e8ecef / #b9c2cb, azul ATS #2E8BFF (o "A" oficial) no núcleo da esfera e um acento por produto (`src/data/products.ts`). Tipografia IBM Plex Sans / Mono. Movimento lento e amortecido; nada pisca, nada conta regressivamente.
 
 ## Roteiro (uma seção = um plano de câmera, `data-shot`)
 | Seção | Plano | O que a pessoa entende |

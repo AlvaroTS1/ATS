@@ -24,7 +24,8 @@ export interface Universe {
   stats(): { fps: number; dpr: number; calls: number; triangles: number };
 }
 
-const ATS_GREEN = '#32F08C';
+/** Azul da marca ATS (o A oficial). */
+const ATS_BLUE = '#2E8BFF';
 
 function makeGlowTexture() {
   const c = document.createElement('canvas');
@@ -41,22 +42,67 @@ function makeGlowTexture() {
   return t;
 }
 
-/** A marca ATS (o mesmo desenho do favicon) em relevo: moldura metálica e os dois "olhos" acesos. */
+/** "ATS" desenhado num canvas, para a face frontal da esfera. */
+function makeAtsTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512;
+  c.height = 256;
+  const g = c.getContext('2d')!;
+  g.font = '800 190px "IBM Plex Sans", "Segoe UI", Arial, sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  g.shadowColor = 'rgba(46,139,255,0.9)';
+  g.shadowBlur = 28;
+  g.fillStyle = '#cfe4ff';
+  g.fillText('ATS', 256, 136);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+/**
+ * A esfera ATS (o símbolo da marca, como no filme original): placas metálicas separadas por
+ * frestas, o núcleo de energia azul por dentro e "ATS" na frente. As placas "respiram"
+ * (abrem e fecham um pouco), revelando o núcleo.
+ */
 function buildLogo(kit: Kit) {
-  const S = 0.13;
-  const P = (x: number, y: number) => new THREE.Vector2((x - 16) * S, (16 - y) * S);
-  const frame = new THREE.Shape([P(26.67, 23.71), P(8.38, 23.71), P(8.38, 20.65), P(5.33, 20.65), P(5.33, 8.38), P(26.67, 8.38)]);
-  frame.holes.push(new THREE.Path([P(8.38, 20.65), P(23.62, 20.65), P(23.62, 11.45), P(8.38, 11.45)].reverse()));
-  const diamond = (cx: number, cy: number, r = 2.155) => new THREE.Shape([P(cx, cy - r), P(cx + r, cy), P(cx, cy + r), P(cx - r, cy)]);
-  const opts = { depth: 0.55, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.045, bevelSegments: 3, curveSegments: 1 };
-  const frameGeo = new THREE.ExtrudeGeometry(frame, opts);
-  const eyesGeo = new THREE.ExtrudeGeometry([diamond(13.85, 16.0), diamond(19.94, 16.0)], { ...opts, depth: 0.42 });
-  frameGeo.translate(0, 0, -0.275);
-  eyesGeo.translate(0, 0, -0.18);
-  const eyeMat = new THREE.MeshStandardMaterial({ color: ATS_GREEN, emissive: ATS_GREEN, emissiveIntensity: 1.6, roughness: 0.3, metalness: 0.1 });
+  const R = 1.35;
   const g = new THREE.Group();
-  g.add(new THREE.Mesh(frameGeo, kit.metal), new THREE.Mesh(eyesGeo, eyeMat));
+  const eyeMat = new THREE.MeshStandardMaterial({ color: '#0a2a66', emissive: ATS_BLUE, emissiveIntensity: 1.1, roughness: 0.5, metalness: 0 });
+  // placas em metal escuro (como a esfera original), não no cromo claro dos artefatos
+  const shell = new THREE.MeshStandardMaterial({ color: '#3a414b', metalness: 1, roughness: 0.28 });
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(R * 0.82, 40, 24), eyeMat));
+  const plates: THREE.Mesh[] = [];
+  const cols = 6;
+  const rows = 4;
+  const gap = 0.035;
+  const phiLen = (Math.PI * 2) / cols;
+  const thLen = Math.PI / rows;
+  for (let i = 0; i < cols; i++) {
+    for (let j = 0; j < rows; j++) {
+      const geo = new THREE.SphereGeometry(R, 14, 8, i * phiLen + gap, phiLen - gap * 2, j * thLen + gap, thLen - gap * 2);
+      const m = new THREE.Mesh(geo, shell);
+      const ph = i * phiLen + phiLen / 2;
+      const th = j * thLen + thLen / 2;
+      // mesma parametrização do SphereGeometry: direção do centro da placa, para abrir "para fora"
+      m.userData.dir = new THREE.Vector3(-Math.cos(ph) * Math.sin(th), Math.cos(th), Math.sin(ph) * Math.sin(th));
+      plates.push(m);
+      g.add(m);
+    }
+  }
+  const label = new THREE.Mesh(
+    new THREE.PlaneGeometry(R * 1.25, R * 0.62),
+    new THREE.MeshBasicMaterial({ map: makeAtsTexture(), transparent: true, depthWrite: false, toneMapped: false }),
+  );
+  label.position.set(0, 0.02, R * 1.16);
+  g.add(label);
+  g.userData.plates = plates;
   return { group: g, eyeMat };
+}
+
+/** Abre as placas da esfera: 0 = fechada, 1 = frestas largas mostrando o núcleo. */
+function openSphere(group: THREE.Group, amount: number) {
+  for (const m of group.userData.plates as THREE.Mesh[]) m.position.copy(m.userData.dir as THREE.Vector3).multiplyScalar(amount * 0.09);
 }
 
 export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions): Universe {
@@ -89,7 +135,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
   const rim = new THREE.DirectionalLight('#88a0b8', 0.9);
   rim.position.set(-8, 5, -12);
   scene.add(key, rim);
-  const focusLight = new THREE.PointLight(ATS_GREEN, 0, 9, 1.6);
+  const focusLight = new THREE.PointLight(ATS_BLUE, 0, 9, 1.6);
   scene.add(focusLight);
 
   const kit: Kit = {
@@ -128,7 +174,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     ring.add(new THREE.Mesh(new THREE.TorusGeometry(r, i === 1 ? 0.035 : 0.018, 10, 160), kit.metal));
     const bead = new THREE.Mesh(
       new THREE.SphereGeometry(0.06, 16, 16),
-      new THREE.MeshStandardMaterial({ color: ATS_GREEN, emissive: ATS_GREEN, emissiveIntensity: 2 }),
+      new THREE.MeshStandardMaterial({ color: ATS_BLUE, emissive: ATS_BLUE, emissiveIntensity: 2 }),
     );
     bead.position.x = r;
     ring.add(bead);
@@ -137,7 +183,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     return ring;
   });
   const coreGlow = new THREE.Sprite(
-    new THREE.SpriteMaterial({ map: kit.glowTexture, color: ATS_GREEN, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }),
+    new THREE.SpriteMaterial({ map: kit.glowTexture, color: ATS_BLUE, transparent: true, opacity: 0.12, depthWrite: false, blending: THREE.AdditiveBlending }),
   );
   coreGlow.scale.set(9, 9, 1);
   coreGlow.position.z = -1.2;
@@ -182,7 +228,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     tmp.updateMatrix();
     nodeMesh.setMatrixAt(i, tmp.matrix);
   });
-  const pulseMat = new THREE.MeshStandardMaterial({ color: ATS_GREEN, emissive: ATS_GREEN, emissiveIntensity: 2.2 });
+  const pulseMat = new THREE.MeshStandardMaterial({ color: ATS_BLUE, emissive: ATS_BLUE, emissiveIntensity: 2.2 });
   const pulseCount = low ? 6 : 12;
   const pulses = new THREE.InstancedMesh(new THREE.SphereGeometry(0.05, 10, 10), pulseMat, pulseCount);
   lattice.add(barMesh, nodeMesh, pulses);
@@ -300,7 +346,8 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     // Núcleo
     logo.group.rotation.y = Math.sin(t * 0.35) * 0.22;
     logo.group.position.y = Math.sin(t * 0.8) * 0.06;
-    logo.eyeMat.emissiveIntensity = 1.3 + Math.sin(t * 1.6) * 0.35;
+    logo.eyeMat.emissiveIntensity = 1.0 + Math.sin(t * 1.6) * 0.35;
+    openSphere(logo.group, 0.5 + 0.5 * Math.sin(t * 0.45));
     rings.forEach((r, i) => (r.rotation.z = t * (0.12 + i * 0.05) * (i % 2 ? -1 : 1)));
 
     // Pulsos correndo pela treliça
