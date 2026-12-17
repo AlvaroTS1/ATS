@@ -1,5 +1,5 @@
-import React from 'react';
-import { Check } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Check, X } from 'lucide-react';
 import { ANANKE_APK_INFO, type Product } from '../../data/products';
 import { Glass, ProductCtas, StatusPill } from './ui';
 
@@ -11,15 +11,69 @@ import { Glass, ProductCtas, StatusPill } from './ui';
 const ProductChapter: React.FC<{ product: Product; index: number; total: number }> = ({ product: p, index, total }) => {
   const right = index % 2 === 1; // alterna o lado do painel; a câmera alterna junto (path.ts)
   const Icon = p.icon;
+  // Filme ligado (celular): a tela fica só com o filme e um marcador; tocar abre o produto.
+  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const closeBtn = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.classList.add('film-modal');
+    closeBtn.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      root.classList.remove('film-modal');
+      window.removeEventListener('keydown', onKey);
+      trigger.current?.focus({ preventScroll: true });
+    };
+  }, [open]);
   return (
     <section
       id={p.id}
       data-shot={`product:${p.id}`}
       className="relative flex min-h-[135svh] items-end px-5 pb-16 pt-[52svh] sm:px-8 lg:min-h-[130svh] lg:items-center lg:py-32"
       aria-labelledby={`${p.id}-nome`}
+      data-open={open || undefined}
     >
-      <div className={`mx-auto flex w-full max-w-7xl ${right ? 'lg:justify-end' : ''}`}>
+      {/* Marcador do filme: nome do app e seta tecnológica. Só aparece com o filme ligado. */}
+      <button
+        ref={trigger}
+        type="button"
+        data-film-marker
+        onClick={() => setOpen(true)}
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        className="film-marker"
+        style={{ ['--accent' as string]: p.accent.from }}
+      >
+        <span className="film-marker-ring" aria-hidden>
+          <Icon className="h-5 w-5" />
+        </span>
+        <span className="flex flex-col items-start">
+          <span className="font-mono text-[0.62rem] uppercase tracking-[0.24em] text-[#8fc6ff]">
+            {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
+          </span>
+          <span className="text-lg font-semibold text-white">{p.name}</span>
+        </span>
+        <span className="film-marker-arrows" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="sr-only">: abrir apresentação</span>
+      </button>
+
+      <div
+        data-film-panel
+        className={`mx-auto flex w-full max-w-7xl ${right ? 'lg:justify-end' : ''}`}
+        {...(open ? { role: 'dialog', 'aria-modal': true, 'aria-labelledby': `${p.id}-nome` } : {})}
+        onClick={(e) => e.target === e.currentTarget && setOpen(false)}
+      >
         <Glass className="w-full max-w-xl p-6 sm:p-9">
+          <button ref={closeBtn} type="button" data-film-close onClick={() => setOpen(false)} className="film-close">
+            <X className="h-4 w-4" aria-hidden /> Voltar ao filme
+          </button>
           <div className="flex items-center justify-between gap-3">
             <p className="font-mono text-[0.7rem] uppercase tracking-[0.2em] text-[#8fa3b6]">
               {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
