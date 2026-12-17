@@ -16,7 +16,7 @@ Paleta: preto-grafite (#060709 → #0c0e11), metal frio (#c3c9d0 / #d3d8de), tex
 | Encerramento `final` | volta ao núcleo, do outro lado | escolher um produto ou pedir indicação |
 | Contato `contact` | mantém | formulário (CRM da ATS via n8n) e contatos verificados |
 
-Artefatos (`src/universe/artifacts.ts`): Comanda Certa — grade de QR com linha de leitura; VOTRIX — corrente de blocos ligados por hash; ANANKE — lemniscata com dois celulares e mensagens que viajam entre eles; ATS MEI — pilha de folhas com selo; ATS CAPITAL — colunas que sobem com a linha por cima; Marte & Netuno — duas esferas em órbita dentro do escudo hexagonal TITAN; Fusion Buy — gema facetada com opções convergindo; Reencontra — pino com ondas de radar; EstoqueFácil — caixas, alerta e medidor; Coffee Break — xícara com vapor.
+Artefatos (`src/universe/artifacts.ts`): Comanda Certa — grade de QR com linha de leitura; VOTRIX — corrente de blocos ligados por hash; ANANKE — lemniscata com dois celulares e mensagens que viajam entre eles; ATS MEI — pilha de folhas com selo; ATS CAPITAL — colunas que sobem com a linha por cima; Marte & Netuno — duas esferas em órbita dentro do escudo hexagonal TITAN; Fusion Buy — gema facetada com opções convergindo; Reencontra Família — pino com ondas de radar; Reencontra Business — maleta de ferramentas com etiqueta QR e linha de leitura; Reencontra Food — mesa com o QR em pé, prato e vapor; EstoqueFácil — caixas, alerta e medidor; Coffee Break — xícara com vapor.
 
 ## Arquitetura
 - `src/data/products.ts` — fonte única dos produtos (nome, status, problema, benefício, funções, CTAs, cor).

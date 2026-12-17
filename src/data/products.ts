@@ -9,6 +9,8 @@ import {
   QrCode,
   FileCheck2,
   Landmark,
+  ScanQrCode,
+  UtensilsCrossed,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -223,25 +225,67 @@ export const products: Product[] = [
     ctas: [{ label: 'Experimentar o Fusion Buy', href: 'https://fusionbuy.atssistemas.ia.br', variant: 'primary', external: true }],
   },
   {
-    id: 'reencontra',
-    name: 'Reencontra',
-    category: 'Proteção familiar · SaaS',
-    tagline: 'Segurança que reconecta famílias em segundos.',
+    id: 'reencontra-familia',
+    name: 'Reencontra Família',
+    category: 'Proteção de pessoas e pets · SaaS',
+    tagline: 'Proteção para quem importa.',
     status: 'available',
     short:
-      'Proteção familiar com QR Codes inteligentes: ao escanear, aciona localização e um canal seguro com a família, para crianças, idosos e pets.',
+      'Um QR Code discreto conecta quem encontra a quem cuida: crianças, idosos, pessoas com Alzheimer ou autismo e pets, cada um com um perfil protegido.',
     long:
-      'QR Codes criptografados conectam quem encontra alguém perdido diretamente à família, com localização em tempo real, chat seguro e alertas de emergência com verificação biométrica.',
-    problem: 'Quem encontra uma criança, um idoso ou um pet perdido não tem como avisar a família.',
-    benefit: 'Um QR na etiqueta: quem escaneia fala direto com a família, que recebe a localização.',
+      'A família cria um perfil protegido com QR Code próprio, numa pulseira, etiqueta ou coleira. Quem encontra escaneia pelo celular, sem aplicativo; a família é avisada na hora, com a localização aproximada, e conversa anonimamente com quem encontrou.',
+    problem: 'Quem encontra uma criança, um idoso ou um pet perdido não sabe a quem recorrer.',
+    benefit: 'Quem escaneia o QR fala com a família, que é avisada na hora com a localização aproximada.',
     highlights: [
-      { title: 'QR de Reencontro', description: 'Etiqueta segura para crianças, idosos e pets. Ao escanear, a família é notificada na hora.' },
-      { title: 'Localização em tempo real', description: 'Posição compartilhada e canal de mensagens seguro entre quem encontrou e os responsáveis.' },
-      { title: 'SOS com biometria', description: 'Alerta de emergência acionado pela biometria do aparelho, sem senha.' },
+      { title: 'Perfil protegido', description: 'Um QR por pessoa ou pet, sem nome nem dado pessoal no link. Quem encontra vê só nome, categoria e a mensagem da família.' },
+      { title: 'Aviso na hora', description: 'A família é notificada assim que o QR é escaneado, com a localização aproximada da leitura.' },
+      { title: 'Chat anônimo', description: 'Conversa entre família e quem encontrou, numa sessão que expira em 24 horas, sem troca de contato.' },
     ],
     icon: ShieldCheck,
     accent: { from: '#E39A8E', to: '#B06A60', glow: 'rgba(227,154,142,0.35)' },
-    ctas: [{ label: 'Acessar o Reencontra', href: 'https://reencontra.atssistemas.ia.br', variant: 'primary', external: true }],
+    ctas: [{ label: 'Conhecer o Reencontra Família', href: 'https://reencontra.atssistemas.ia.br/familia', variant: 'primary', external: true }],
+  },
+  {
+    id: 'reencontra-business',
+    name: 'Reencontra Business',
+    category: 'Controle operacional por QR Code · SaaS',
+    tagline: 'Um QR Code. Mil possibilidades.',
+    status: 'available',
+    short:
+      'Cada ferramenta, equipamento, material e local da empresa ganha um QR Code: o funcionário escaneia, o sistema registra e o gestor vê tudo no painel.',
+    long:
+      'Substitui papel e planilhas por registro automático: quem retirou cada ferramenta, onde está cada notebook, o consumo de materiais por funcionário e o ponto pelo QR do local. Funciona no navegador do celular e pode ser instalado na tela inicial.',
+    problem: 'Ferramenta some, material acaba sem aviso e ninguém sabe quem fez o quê.',
+    benefit: 'Cada movimentação vira histórico: quem usa, onde está e desde quando.',
+    highlights: [
+      { title: 'Locate', description: 'Onde está cada equipamento, quem usa e desde quando. Furadeira, notebook ou celular da empresa.' },
+      { title: 'Estoque', description: 'Entradas, saídas, saldo e mínimo de materiais, com consumo registrado por funcionário.' },
+      { title: 'Jornada', description: 'Registro de jornada pelo celular, lendo o QR Code do local de trabalho.' },
+    ],
+    icon: ScanQrCode,
+    accent: { from: '#E0B45C', to: '#A9812F', glow: 'rgba(224,180,92,0.35)' },
+    ctas: [{ label: 'Conhecer o Reencontra Business', href: 'https://reencontra.atssistemas.ia.br/business', variant: 'primary', external: true }],
+  },
+  {
+    id: 'reencontra-food',
+    name: 'Reencontra Food',
+    category: 'Cardápio digital e pedidos · SaaS',
+    tagline: 'Seu cardápio. Seus produtos. Sua marca.',
+    status: 'available',
+    short:
+      'Cardápio digital por categorias, um QR Code próprio em cada mesa e pedidos que chegam direto na cozinha, para restaurantes, cafeterias, pizzarias, bares e padarias.',
+    long:
+      'O cliente aponta a câmera para o QR da mesa e o cardápio abre no celular, sem aplicativo e sem cadastro. Ele monta o pedido, chama o garçom ou pede a conta; a cozinha recebe tudo em tempo real no painel, por status.',
+    problem: 'Cardápio impresso fica desatualizado, custa caro para refazer e não mostra o que está sendo pedido.',
+    benefit: 'O pedido sai da mesa e chega na cozinha, sem papel e sem retrabalho.',
+    highlights: [
+      { title: 'QR Code por mesa', description: 'Cada mesa recebe um código único, gerado e impresso pelo próprio painel.' },
+      { title: 'Pedidos na cozinha', description: 'Painel da cozinha em tempo real, por status: aguardando, em preparo e pronto.' },
+      { title: 'Garçom e conta pelo celular', description: 'O cliente chama o garçom, pede a conta e acompanha o próprio pedido.' },
+    ],
+    icon: UtensilsCrossed,
+    accent: { from: '#E8805A', to: '#B4502E', glow: 'rgba(232,128,90,0.35)' },
+    ctas: [{ label: 'Conhecer o Reencontra Food', href: 'https://reencontra.atssistemas.ia.br/food', variant: 'primary', external: true }],
   },
   {
     id: 'estoque-facil',

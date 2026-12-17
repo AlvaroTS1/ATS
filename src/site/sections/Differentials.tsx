@@ -35,7 +35,7 @@ const ITEMS = [
     icon: Fingerprint,
     title: 'Biometria onde a ação é crítica',
     text: 'SOS acionado pela biometria do aparelho; ações críticas dos assistentes só com a biometria do dono.',
-    where: 'Reencontra · Marte & Netuno',
+    where: 'Reencontra Família · Marte & Netuno',
   },
   {
     icon: Smartphone,

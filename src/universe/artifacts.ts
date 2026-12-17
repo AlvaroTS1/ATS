@@ -326,6 +326,111 @@ function fusionBuy(kit: Kit, hex: string): Artifact {
   };
 }
 
+/** Plaquinha de QR Code em relevo (padrão fixo, legível de longe como "QR"). */
+function qrTag(kit: Kit, hex: string, size: number) {
+  const g = new THREE.Group();
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(size, size, 0.04), kit.metal);
+  g.add(plate);
+  const cell = size / 9;
+  const mat = accentMaterial(hex, 1.1);
+  const geo = new THREE.BoxGeometry(cell * 0.92, cell * 0.92, 0.03);
+  const finder = (cx: number, cy: number) => {
+    for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) {
+      if (x === 1 && y === 1) continue;
+      const c = new THREE.Mesh(geo, mat);
+      c.position.set((cx + x - 4) * cell, (cy + y - 4) * cell, 0.03);
+      g.add(c);
+    }
+  };
+  finder(0.5, 5.5); finder(5.5, 5.5); finder(0.5, 0.5);
+  const bits = [[4, 4], [4, 6], [5, 3], [6, 4], [7, 2], [3, 2], [6, 6], [7, 7], [4, 1], [2, 4], [7, 5]];
+  bits.forEach(([x, y]) => {
+    const c = new THREE.Mesh(geo, mat);
+    c.position.set((x - 4) * cell, (y - 4) * cell, 0.03);
+    g.add(c);
+  });
+  return g;
+}
+
+/** Reencontra Business: maleta de ferramentas com QR; o "scan" passa e registra. */
+function reencontraBusiness(kit: Kit, hex: string): Artifact {
+  const group = new THREE.Group();
+  const caseBody = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.8, 0.55), kit.graphite);
+  caseBody.position.y = -0.55;
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.08, 0.55), kit.metal);
+  lid.position.y = -0.11;
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.04, 10, 32, Math.PI), kit.metal);
+  handle.position.y = -0.07;
+  const tag = qrTag(kit, hex, 0.5);
+  tag.position.set(0, -0.55, 0.29);
+  // ferramenta flutuando acima: chave (cabo + boca)
+  const wrench = new THREE.Group();
+  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 1.0, 16), kit.metal);
+  shaft.rotation.z = Math.PI / 2;
+  const jaw = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.05, 10, 24, Math.PI * 1.4), kit.metal);
+  jaw.position.x = 0.58;
+  wrench.add(shaft, jaw);
+  wrench.position.y = 0.55;
+  const beam = new THREE.Mesh(
+    new THREE.PlaneGeometry(1.7, 0.03),
+    new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false }),
+  );
+  beam.position.z = 0.33;
+  group.add(caseBody, lid, handle, tag, wrench, beam, pedestal(kit, hex));
+  return {
+    group,
+    update(t, f) {
+      wrench.rotation.y = t * 0.6;
+      wrench.position.y = 0.55 + Math.sin(t * 1.3) * 0.06;
+      const p = (t * 0.5) % 1;
+      beam.position.y = -0.9 + p * 0.7;
+      (beam.material as THREE.MeshBasicMaterial).opacity = Math.sin(p * Math.PI) * (0.5 + 0.4 * f);
+    },
+  };
+}
+
+/** Reencontra Food: mesa com o QR em pé e o prato servido. */
+function reencontraFood(kit: Kit, hex: string): Artifact {
+  const group = new THREE.Group();
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.07, 48), kit.graphite);
+  top.position.y = -0.35;
+  const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.85, 16), kit.metal);
+  leg.position.y = -0.8;
+  const stand = new THREE.Group();
+  const tag = qrTag(kit, hex, 0.42);
+  tag.position.y = 0.24;
+  const foot = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.04, 0.16), kit.metal);
+  stand.add(tag, foot);
+  stand.position.set(-0.35, -0.3, 0.1);
+  stand.rotation.x = -0.12;
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.24, 0.04, 40), kit.metal);
+  plate.position.set(0.32, -0.29, 0.15);
+  const cloche = new THREE.Mesh(new THREE.SphereGeometry(0.24, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), accentMaterial(hex, 0.5));
+  cloche.position.set(0.32, -0.27, 0.15);
+  const steam = [0, 1, 2].map((i) => {
+    const m = new THREE.Mesh(
+      new THREE.SphereGeometry(0.05, 12, 12),
+      new THREE.MeshBasicMaterial({ color: hex, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false }),
+    );
+    m.position.set(0.32 + (i - 1) * 0.08, 0, 0.15);
+    group.add(m);
+    return m;
+  });
+  group.add(top, leg, stand, plate, cloche, pedestal(kit, hex));
+  return {
+    group,
+    update(t, f) {
+      steam.forEach((m, i) => {
+        const p = (t * 0.45 + i / 3) % 1;
+        m.position.y = -0.05 + p * 0.7;
+        (m.material as THREE.MeshBasicMaterial).opacity = (1 - p) * (0.3 + 0.4 * f);
+      });
+      cloche.position.y = -0.27 + Math.max(0, Math.sin(t * 0.8)) * 0.18 * f;
+      stand.rotation.y = Math.sin(t * 0.5) * 0.25;
+    },
+  };
+}
+
 /** Reencontra: o ponto de reencontro emite ondas que alcançam a família. */
 function reencontra(kit: Kit, hex: string): Artifact {
   const group = new THREE.Group();
@@ -448,7 +553,9 @@ const builders: Record<string, (kit: Kit, hex: string) => Artifact> = {
   'ats-capital': capital,
   'marte-netuno': marteNetuno,
   'fusion-buy': fusionBuy,
-  reencontra,
+  'reencontra-familia': reencontra,
+  'reencontra-business': reencontraBusiness,
+  'reencontra-food': reencontraFood,
   'estoque-facil': estoque,
   'coffee-break': coffee,
 };
