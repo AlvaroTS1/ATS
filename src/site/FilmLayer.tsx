@@ -43,14 +43,15 @@ const FilmLayer: React.FC = () => {
       setFilmCover(false);
       return;
     }
+    document.documentElement.classList.add('film-on');
     let raf = 0;
     let tiltX = 0;
     let tiltY = 0;
-    let sections: { key: ShotKey; top: number; height: number }[] = [];
+    let sections: { key: ShotKey; top: number; height: number; el: HTMLElement }[] = [];
     const measure = () => {
       sections = Array.from(document.querySelectorAll<HTMLElement>('[data-shot]')).map((el) => {
         const r = el.getBoundingClientRect();
-        return { key: el.dataset.shot as ShotKey, top: r.top + window.scrollY, height: r.height };
+        return { key: el.dataset.shot as ShotKey, top: r.top + window.scrollY, height: r.height, el };
       });
     };
 
@@ -58,6 +59,12 @@ const FilmLayer: React.FC = () => {
       raf = 0;
       const vh = window.innerHeight;
       const mid = window.scrollY + vh / 2;
+      // Progresso de cada seção visível: o texto (CSS --p) anda junto com o vídeo.
+      for (const s of sections) {
+        if (s.top > window.scrollY + vh || s.top + s.height < window.scrollY) continue;
+        const ps = Math.min(1, Math.max(0, (window.scrollY + vh - s.top) / (s.height + vh)));
+        s.el.style.setProperty('--p', ps.toFixed(3));
+      }
       const i = sections.findIndex((s) => mid >= s.top && mid < s.top + s.height);
       const cur = i >= 0 ? sections[i] : null;
       const key = cur && film[cur.key] ? cur.key : null;
@@ -108,6 +115,8 @@ const FilmLayer: React.FC = () => {
       window.removeEventListener('deviceorientation', onTilt);
       ro.disconnect();
       setFilmCover(false);
+      document.documentElement.classList.remove('film-on');
+      for (const s of sections) s.el.style.removeProperty('--p');
     };
   }, [enabled, reduced, setFilmCover]);
 
@@ -154,7 +163,7 @@ const FilmLayer: React.FC = () => {
         );
       })}
       {/* Leitura: escurece embaixo, onde o texto entra, e as bordas. */}
-      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#060709] via-[#060709]/70 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-[#060709]/85 via-[#060709]/40 to-transparent" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_45%,rgba(6,7,9,0.7)_100%)]" />
     </div>
   );

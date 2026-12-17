@@ -66,9 +66,12 @@ export const Eyebrow: React.FC<{ children: React.ReactNode; className?: string }
   <p className={`font-mono text-[0.72rem] uppercase tracking-[0.22em] text-[#8fa3b6] ${className}`}>{children}</p>
 );
 
-/** Painel de vidro escuro: garante leitura em cima da cena 3D (mais opaco no celular). */
+/**
+ * Painel de vidro escuro: garante leitura em cima da cena 3D (mais opaco no celular).
+ * Com o filme ligado (`html.film-on`), vira painel holográfico dentro do filme (ver index.css).
+ */
 export const Glass: React.FC<{ children: React.ReactNode; className?: string }> = ({ children, className = '' }) => (
-  <div className={`rounded-3xl border border-white/[0.08] bg-[#0a0c0f]/80 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:bg-[#0a0c0f]/65 ${className}`}>
+  <div data-hud className={`rounded-3xl border border-white/[0.08] bg-[#0a0c0f]/80 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl sm:bg-[#0a0c0f]/65 ${className}`}>
     {children}
   </div>
 );
