@@ -104,7 +104,7 @@ describe('production pipeline', () => {
 
   it('prompts.md on disk is up to date with shots.json', () => {
     const prod = load('ats-site');
-    const onDisk = fs.readFileSync(path.join(root, 'production', 'ats-site', 'prompts.md'), 'utf8');
+    const onDisk = fs.readFileSync(path.join(root, 'production', 'ats-site', 'prompts.md'), 'utf8').replace(/\r\n/g, '\n'); // checkout no Windows usa CRLF
     expect(onDisk).toBe(renderPromptsMarkdown(prod));
   });
 });
