@@ -1,0 +1,163 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { film, filmSrc, type FilmClip } from '../data/film';
+import type { ShotKey } from '../universe/path';
+import { useUniverse } from './universeStore';
+
+interface Slot {
+  key: ShotKey;
+  clip: FilmClip;
+}
+
+/** O filme é vertical: entra em tela em pé (celular e tablet em retrato). */
+const portraitQuery = '(orientation: portrait) and (max-width: 1024px)';
+
+/**
+ * Camada do filme, entre a cena 3D e o conteúdo. A seção que ocupa o centro da tela escolhe o
+ * trecho; a posição dentro da seção vira o tempo do vídeo (rolar para trás volta o filme).
+ * Profundidade: o quadro avança em escala com a rolagem e desloca com a inclinação do aparelho,
+ * e a cena 3D continua por trás nas seções sem trecho. Com movimento reduzido, mostra só a capa.
+ * Só os trechos atual e seguinte são baixados.
+ */
+const FilmLayer: React.FC = () => {
+  const [enabled, setEnabled] = useState(false);
+  const [active, setActive] = useState<ShotKey | null>(null);
+  const [near, setNear] = useState<Set<ShotKey>>(new Set());
+  const videos = useRef(new Map<ShotKey, HTMLVideoElement>());
+  const frames = useRef(new Map<ShotKey, HTMLDivElement>());
+  const mode = useUniverse((s) => s.mode);
+  const setFilmCover = useUniverse((s) => s.setFilmCover);
+  const reduced = mode === 'static';
+
+  const slots: Slot[] = Object.entries(film).map(([key, clip]) => ({ key: key as ShotKey, clip: clip! }));
+
+  useEffect(() => {
+    const mq = window.matchMedia(portraitQuery);
+    const on = () => setEnabled(mq.matches && !new URLSearchParams(window.location.search).has('sem-filme'));
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
+
+  useEffect(() => {
+    if (!enabled) {
+      setFilmCover(false);
+      return;
+    }
+    let raf = 0;
+    let tiltX = 0;
+    let tiltY = 0;
+    let sections: { key: ShotKey; top: number; height: number }[] = [];
+    const measure = () => {
+      sections = Array.from(document.querySelectorAll<HTMLElement>('[data-shot]')).map((el) => {
+        const r = el.getBoundingClientRect();
+        return { key: el.dataset.shot as ShotKey, top: r.top + window.scrollY, height: r.height };
+      });
+    };
+
+    const update = () => {
+      raf = 0;
+      const vh = window.innerHeight;
+      const mid = window.scrollY + vh / 2;
+      const i = sections.findIndex((s) => mid >= s.top && mid < s.top + s.height);
+      const cur = i >= 0 ? sections[i] : null;
+      const key = cur && film[cur.key] ? cur.key : null;
+      setActive(key);
+      setFilmCover(key !== null);
+      const want = new Set<ShotKey>();
+      if (i >= 0) for (const s of sections.slice(Math.max(0, i - 1), i + 3)) if (film[s.key]) want.add(s.key);
+      setNear((prev) => (prev.size === want.size && [...want].every((k) => prev.has(k)) ? prev : want));
+      if (!cur || !key) return;
+
+      // Progresso da seção: 0 quando ela entra por baixo, 1 quando sai por cima.
+      const p = Math.min(1, Math.max(0, (window.scrollY + vh - cur.top) / (cur.height + vh)));
+      const v = videos.current.get(key);
+      if (v && v.readyState >= 1 && Number.isFinite(v.duration) && !reduced) {
+        const t = p * (v.duration - 0.05);
+        if (Math.abs(v.currentTime - t) > 1 / 30) v.currentTime = t;
+      }
+      const f = frames.current.get(key);
+      if (f) {
+        const s = reduced ? 1.04 : 1.06 + p * 0.08;
+        f.style.transform = `translate3d(${tiltX * 14}px, ${tiltY * 10 + (0.5 - p) * 24}px, 0) scale(${s})`;
+      }
+    };
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    const onTilt = (e: DeviceOrientationEvent) => {
+      if (reduced || e.gamma == null || e.beta == null) return;
+      tiltX = Math.max(-1, Math.min(1, e.gamma / 30));
+      tiltY = Math.max(-1, Math.min(1, (e.beta - 45) / 30));
+      schedule();
+    };
+    const onResize = () => {
+      measure();
+      schedule();
+    };
+    measure();
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', onResize);
+    window.addEventListener('deviceorientation', onTilt);
+    const ro = new ResizeObserver(onResize);
+    ro.observe(document.body);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('deviceorientation', onTilt);
+      ro.disconnect();
+      setFilmCover(false);
+    };
+  }, [enabled, reduced, setFilmCover]);
+
+  if (!enabled) return null;
+
+  return (
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[1] overflow-hidden" data-film-layer>
+      {slots.map(({ key, clip }) => {
+        const src = filmSrc(clip);
+        const load = near.has(key);
+        return (
+          <div
+            key={key}
+            className="absolute inset-0 transition-opacity duration-700 ease-out"
+            style={{ opacity: active === key ? 1 : 0 }}
+            data-film-clip={clip.file}
+          >
+            <div
+              ref={(el) => {
+                if (el) frames.current.set(key, el);
+                else frames.current.delete(key);
+              }}
+              className="absolute inset-0 will-change-transform"
+            >
+              {reduced || !load ? (
+                <img src={load || reduced ? src.poster : undefined} alt="" className="h-full w-full object-cover" decoding="async" />
+              ) : (
+                <video
+                  ref={(el) => {
+                    if (el) videos.current.set(key, el);
+                    else videos.current.delete(key);
+                  }}
+                  src={src.video}
+                  poster={src.poster}
+                  muted
+                  playsInline
+                  preload="auto"
+                  disablePictureInPicture
+                  className="h-full w-full object-cover"
+                />
+              )}
+            </div>
+          </div>
+        );
+      })}
+      {/* Leitura: escurece embaixo, onde o texto entra, e as bordas. */}
+      <div className="absolute inset-x-0 bottom-0 h-[62%] bg-gradient-to-t from-[#060709] via-[#060709]/70 to-transparent" />
+      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_35%,transparent_45%,rgba(6,7,9,0.7)_100%)]" />
+    </div>
+  );
+};
+
+export default FilmLayer;

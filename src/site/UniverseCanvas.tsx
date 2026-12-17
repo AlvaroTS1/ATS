@@ -103,6 +103,7 @@ const UniverseCanvas: React.FC = () => {
       }
       setMode('webgl');
       (window as unknown as { __atsUniverse?: Universe }).__atsUniverse = universe;
+      universe.setPaused(useUniverse.getState().filmCover);
       measure();
       update();
     };
@@ -123,7 +124,10 @@ const UniverseCanvas: React.FC = () => {
     window.addEventListener('resize', onResize);
     const ro = new ResizeObserver(onResize);
     ro.observe(document.body);
-    const unsub = useUniverse.subscribe((s, prev) => s.hover !== prev.hover && schedule());
+    const unsub = useUniverse.subscribe((s, prev) => {
+      if (s.hover !== prev.hover) schedule();
+      if (s.filmCover !== prev.filmCover) universe?.setPaused(s.filmCover);
+    });
 
     return () => {
       disposed = true;

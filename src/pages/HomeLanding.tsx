@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { products } from '../data/products';
 import UniverseCanvas from '../site/UniverseCanvas';
+import FilmLayer from '../site/FilmLayer';
 import SiteHeader from '../site/sections/SiteHeader';
 import Hero from '../site/sections/Hero';
 import About from '../site/sections/About';
@@ -27,6 +28,7 @@ const HomeLanding: React.FC = () => {
   return (
     <div className="relative min-h-screen overflow-x-clip text-white">
       <UniverseCanvas />
+      <FilmLayer />
       <SiteHeader />
       <main id="conteudo" className="relative z-10">
         <Hero />

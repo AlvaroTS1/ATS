@@ -20,6 +20,8 @@ export interface Universe {
   setShot(shot: Shot): void;
   setHighlight(id: string | null): void;
   resize(): void;
+  /** Para o loop enquanto outra camada (o filme) cobre a cena inteira; retoma sem saltos. */
+  setPaused(paused: boolean): void;
   dispose(): void;
   stats(): { fps: number; dpr: number; calls: number; triangles: number };
 }
@@ -312,6 +314,9 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
   const clock = new THREE.Clock();
   let raf = 0;
   let running = true;
+  let paused = false;
+  let looping = false;
+  let compiled = false;
   let frames = 0;
   let fpsWindow = 0;
   let fps = 60;
@@ -324,7 +329,11 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
   const pp = new THREE.Vector3();
 
   const frame = () => {
-    if (!running) return;
+    if (!running || paused) {
+      looping = false;
+      return;
+    }
+    looping = true;
     raf = requestAnimationFrame(frame);
     const dt = Math.min(clock.getDelta(), 0.1);
     const t = clock.elapsedTime;
@@ -412,7 +421,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     } else if (!running) {
       running = true;
       clock.getDelta();
-      frame();
+      if (!looping && compiled) frame();
     }
   };
   document.addEventListener('visibilitychange', onVisibility);
@@ -422,6 +431,7 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
     .compileAsync(scene, camera)
     .catch(() => undefined)
     .then(() => {
+      compiled = true;
       if (running) frame();
     });
 
@@ -435,6 +445,17 @@ export function createUniverse(canvas: HTMLCanvasElement, opts: UniverseOptions)
       highlight = id;
     },
     resize,
+    setPaused(p) {
+      if (p === paused) return;
+      paused = p;
+      if (p) {
+        cancelAnimationFrame(raf);
+        looping = false;
+      } else if (running && !looping && compiled) {
+        clock.getDelta();
+        frame();
+      }
+    },
     stats: () => ({ fps: Math.round(fps), dpr, calls: renderer.info.render.calls, triangles: renderer.info.render.triangles }),
     dispose() {
       running = false;

@@ -8,6 +8,9 @@ interface UniverseState {
   /** 'webgl' = cena ativa; 'static' = sem WebGL ou movimento reduzido. */
   mode: 'pending' | 'webgl' | 'static';
   setMode: (m: UniverseState['mode']) => void;
+  /** O filme cobre a tela inteira agora (a cena 3D pode pausar). */
+  filmCover: boolean;
+  setFilmCover: (v: boolean) => void;
 }
 
 export const useUniverse = create<UniverseState>((set) => ({
@@ -15,4 +18,6 @@ export const useUniverse = create<UniverseState>((set) => ({
   setHover: (hover) => set({ hover }),
   mode: 'pending',
   setMode: (mode) => set({ mode }),
+  filmCover: false,
+  setFilmCover: (filmCover) => set({ filmCover }),
 }));
