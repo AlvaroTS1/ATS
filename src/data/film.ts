@@ -16,6 +16,11 @@ export interface FilmClip {
 export const film: Partial<Record<ShotKey, FilmClip>> = {
   about: { file: 'capacete', alt: 'Visão de dentro do capacete do robô ATS, com o painel holográfico azul ligando.' },
   ecosystem: { file: 'holograma', alt: 'O robô ATS projeta na palma da mão o holograma de um aplicativo.' },
+  'product:comanda-certa': { file: 'comanda-certa', alt: 'No visor do robô, um bar à noite: o cliente mostra o QR Code no celular e é servido, sem ficha de papel.' },
+  'product:votrix': { file: 'votrix', alt: 'O robô projeta um holograma: o voto sai do celular, vira um envelope selado e entra numa corrente de blocos.' },
+  'product:ananke': { file: 'ananke', alt: 'No visor do robô, uma cidade sem sinal de celular; as mensagens passam de pessoa em pessoa até o socorro.' },
+  'product:ats-mei': { file: 'ats-mei', alt: 'O robô projeta a bancada de um pequeno empreendedor e a declaração anual conferida, pronta para enviar.' },
+  'product:ats-capital': { file: 'ats-capital', alt: 'No visor do robô, as receitas do mês viram um cálculo explicado e um recibo arquivado.' },
 };
 
 export const filmSrc = (c: FilmClip) => ({ video: `/filme/${c.file}.mp4`, poster: `/filme/${c.file}.webp` });
