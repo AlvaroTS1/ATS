@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { products } from '../../data/products';
-import { AtsMark } from '../brand';
+import { AtsWordmark } from '../brand';
 import { scrollToId } from './ui';
 
 const NAV = [
@@ -47,10 +47,7 @@ const SiteHeader: React.FC = () => {
       </a>
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <a href="#inicio" onClick={go('inicio')} className="flex min-h-12 items-center gap-3 text-[#d4d9de]" aria-label="ATS Sistemas — início">
-          <AtsMark className="h-7 w-9" />
-          <span className="whitespace-nowrap text-[0.95rem] font-semibold tracking-[0.12em] text-white">
-            ATS <span className="font-normal text-[#8fa3b6]">SISTEMAS</span>
-          </span>
+          <AtsWordmark className="h-6" />
         </a>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">

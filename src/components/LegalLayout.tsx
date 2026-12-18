@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
-import { AtsMark } from '../site/brand';
+import { AtsWordmark } from '../site/brand';
 import Footer from '../site/sections/SiteFooter';
 
 interface LegalLayoutProps {
@@ -33,13 +33,7 @@ const LegalLayout: React.FC<LegalLayoutProps> = ({
       <header className="sticky top-0 z-50 bg-space-black/80 backdrop-blur-lg border-b border-white/10">
         <div className="container mx-auto px-4 md:px-6 py-4 flex items-center justify-between">
           <Link to="/" className="flex items-center gap-2.5 group">
-            <AtsMark className="h-7 w-9 text-[#d4d9de]" />
-            <span className="text-lg font-bold tracking-tight text-white">
-              ATS{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-neon-cyan to-cyber-purple text-sm font-semibold">
-                SISTEMAS
-              </span>
-            </span>
+            <AtsWordmark className="h-6" />
           </Link>
           <Link
             to="/"

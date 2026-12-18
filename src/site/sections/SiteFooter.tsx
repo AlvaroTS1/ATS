@@ -2,19 +2,16 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Instagram, Mail } from 'lucide-react';
 import { products, primaryUrl } from '../../data/products';
-import { ATS, AtsMark } from '../brand';
+import { ATS, AtsWordmark } from '../brand';
 
 const SiteFooter: React.FC = () => (
   <footer className="relative z-10 border-t border-white/[0.06] bg-[#050608]/95 px-5 pb-[max(2rem,env(safe-area-inset-bottom))] pt-14 backdrop-blur-xl sm:px-8">
     <div className="mx-auto grid max-w-7xl gap-10 md:grid-cols-12">
       <div className="md:col-span-4">
         <div className="flex items-center gap-3 text-[#d4d9de]">
-          <AtsMark className="h-7 w-9" />
-          <span className="font-semibold tracking-[0.12em] text-white">
-            ATS <span className="font-normal text-[#8fa3b6]">SISTEMAS</span>
-          </span>
+          <AtsWordmark className="h-7" />
         </div>
-        <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#8d99a5]">Engenharia de software que vira produto.</p>
+        <p className="mt-4 max-w-xs text-sm leading-relaxed text-[#8d99a5]">Engenharia que vira produto.</p>
         <div className="mt-5 flex gap-2">
           {[
             { href: ATS.instagram, label: 'Instagram da ATS Sistemas', Icon: Instagram },
