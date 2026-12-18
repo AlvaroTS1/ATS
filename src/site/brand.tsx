@@ -24,5 +24,5 @@ export const ATS = {
   city: 'Espumoso, RS · Brasil',
   email: 'contato@atssistemas.ia.br',
   whatsappDisplay: '(54) 99146-2117',
-  instagram: 'https://www.instagram.com/ats.sistemas',
+  instagram: 'https://www.instagram.com/ats_sistemas',
 };

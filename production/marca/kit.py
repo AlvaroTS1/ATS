@@ -25,7 +25,7 @@ WHATS_TXT = '(54) 99146-2117'
 WHATS_URL = 'https://wa.me/555491462117'
 EMAIL = 'contato@atssistemas.ia.br'
 SITE = 'atssistemas.ia.br'
-INSTA = '@ats.sistemas'
+INSTA = '@ats_sistemas'
 CNPJ = '65.402.484/0001-40'
 CIDADE = 'Espumoso · RS · Brasil'
 
