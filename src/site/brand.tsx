@@ -23,6 +23,6 @@ export const ATS = {
   cnpj: '65.402.484/0001-40',
   city: 'Espumoso, RS · Brasil',
   email: 'contato@atssistemas.ia.br',
-  whatsappDisplay: '(54) 9146-2117',
+  whatsappDisplay: '(54) 99146-2117',
   instagram: 'https://www.instagram.com/ats.sistemas',
 };

@@ -21,7 +21,7 @@ OUT = os.path.join(HERE, 'ATS-Sistemas-Marca-Oficial')
 # ── Identidade ────────────────────────────────────────────────────────────────
 EMPRESA = 'ATS Sistemas de Automações'
 LEMA = 'Engenharia que vira produto.'
-WHATS_TXT = '(54) 9146-2117'
+WHATS_TXT = '(54) 99146-2117'
 WHATS_URL = 'https://wa.me/555491462117'
 EMAIL = 'contato@atssistemas.ia.br'
 SITE = 'atssistemas.ia.br'
