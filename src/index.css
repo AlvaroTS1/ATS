@@ -843,8 +843,8 @@ html.film-on .ey[data-shot] :is(h2, h3) { text-shadow: none; }
 .ey-more { max-width: 80rem; margin-inline: auto; padding: 4.5rem 1.25rem 28svh; display: grid; gap: 2.75rem; }
 .ey-lead { margin-top: 1rem; font-size: clamp(1.15rem, 4.6vw, 1.6rem); line-height: 1.45; color: #dfe6ef; text-wrap: pretty; }
 .ey-verbs { margin-top: 1rem; font-weight: 600; color: #8fbaff; }
-.ey-features { display: grid; gap: 1.75rem 2rem; }
-.ey-features li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
+.ey-features { display: grid; align-content: start; gap: 1.75rem 2rem; }
+.ey-features li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; align-content: start; }
 .ey-features svg { grid-row: span 2; color: var(--blue); margin-top: 0.1rem; }
 .ey-features h3 { font-weight: 600; color: #fff; }
 .ey-features p { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.55; color: #aebaca; }
