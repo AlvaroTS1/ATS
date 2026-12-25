@@ -112,7 +112,8 @@ const FilmLayer: React.FC = () => {
       const cur = i >= 0 ? sections[i] : null;
       const key = cur && film[cur.key] ? cur.key : null;
       setActive(key);
-      setFilmCover(key !== null);
+      // Seção com palco próprio (`data-cover`) também cobre a tela: a cena 3D atrás dela pode parar.
+      setFilmCover(key !== null || cur?.el.dataset.cover !== undefined);
       const want = new Set<ShotKey>();
       if (i >= 0) for (const s of sections.slice(i, i + 2)) if (film[s.key]) want.add(s.key);
       setNear((prev) => (prev.size === want.size && [...want].every((k) => prev.has(k)) ? prev : want));

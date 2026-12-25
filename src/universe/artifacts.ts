@@ -535,6 +535,52 @@ function coffee(kit: Kit, hex: string): Artifact {
   };
 }
 
+/** EverYone: a pessoa sustenta o planeta, e os mundos passam em volta dela. */
+function everyone(kit: Kit, hex: string): Artifact {
+  const group = new THREE.Group();
+  const white = new THREE.MeshStandardMaterial({ color: '#f3f5f7', metalness: 0.25, roughness: 0.4, emissive: '#aebccb', emissiveIntensity: 0.18 });
+  const globe = new THREE.Mesh(new THREE.SphereGeometry(0.4, 40, 40), accentMaterial('#2F7BFF', 0.55));
+  globe.position.y = 0.72;
+  const lines = new THREE.LineSegments(new THREE.WireframeGeometry(new THREE.SphereGeometry(0.405, 14, 10)), new THREE.LineBasicMaterial({ color: '#bcd6ff', transparent: true, opacity: 0.3 }));
+  globe.add(lines);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 24, 24), white);
+  head.position.y = 0.16;
+  const body = new THREE.Mesh(new THREE.LatheGeometry([[0, 0.02], [0.11, 0], [0.09, -0.28], [0.13, -0.62], [0.24, -1.02], [0, -1.02]].map(([x, y]) => new THREE.Vector2(x, y)), 32), white);
+  for (const s of [-1, 1]) {
+    const arm = new THREE.CatmullRomCurve3([new THREE.Vector3(s * 0.05, -0.12, 0), new THREE.Vector3(s * 0.24, 0.12, 0), new THREE.Vector3(s * 0.4, 0.42, 0), new THREE.Vector3(s * 0.45, 0.72, 0)]);
+    group.add(new THREE.Mesh(new THREE.TubeGeometry(arm, 32, 0.055, 12), white));
+  }
+  const orbit = new THREE.Group();
+  const paneGeo = new THREE.PlaneGeometry(0.36, 0.48);
+  const panes = ['#7a4dff', '#0fa3c9', '#4fa35a', '#3d6bff', '#e08a35', '#b45bd6', hex].map((c, i, all) => {
+    const m = new THREE.Mesh(paneGeo, new THREE.MeshBasicMaterial({ color: c, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false }));
+    const a = (i / all.length) * Math.PI * 2;
+    m.position.set(Math.sin(a) * 1.22, 0, Math.cos(a) * 1.22);
+    m.rotation.y = a;
+    orbit.add(m);
+    return m;
+  });
+  const path = new THREE.Mesh(new THREE.TorusGeometry(1.22, 0.008, 6, 96), accentMaterial(hex, 1.1));
+  path.rotation.x = Math.PI / 2;
+  path.position.y = -0.3;
+  orbit.add(path);
+  orbit.position.y = -0.1;
+  const glow = glowSprite(kit, hex, 2, 0.4);
+  glow.position.y = 0.72;
+  group.add(globe, head, body, orbit, glow, pedestal(kit, hex));
+  return {
+    group,
+    update(t, f) {
+      globe.rotation.y = t * 0.35;
+      orbit.rotation.y = -t * (0.16 + f * 0.12);
+      panes.forEach((m, i) => {
+        m.position.y = Math.sin(t * 0.9 + i) * 0.05;
+        (m.material as THREE.MeshBasicMaterial).opacity = 0.4 + 0.35 * f;
+      });
+    },
+  };
+}
+
 /** Produto novo sem artefato próprio: monólito discreto com a cor dele (o site não quebra). */
 function generic(kit: Kit, hex: string): Artifact {
   const group = new THREE.Group();
@@ -546,6 +592,7 @@ function generic(kit: Kit, hex: string): Artifact {
 }
 
 const builders: Record<string, (kit: Kit, hex: string) => Artifact> = {
+  everyone,
   votrix,
   ananke,
   'comanda-certa': comanda,

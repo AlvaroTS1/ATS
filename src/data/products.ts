@@ -11,6 +11,7 @@ import {
   Landmark,
   ScanQrCode,
   UtensilsCrossed,
+  Orbit,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -65,10 +66,32 @@ export interface Product {
 /**
  * Fonte única do ecossistema ATS. Menu, cenas 3D, capítulos, rodapé e testes leem daqui:
  * um produto novo entra em um lugar só e aparece em todo o site.
- * Conferido nos repositórios e nos sites publicados (16/12/2026). Não acrescente número,
+ * Conferido nos repositórios e nos sites publicados (16/12/2026; EverYone em 24/12/2026). Não acrescente número,
  * depoimento ou integração que não exista.
  */
 export const products: Product[] = [
+  {
+    id: 'everyone',
+    name: 'EverYone',
+    category: 'Rede social em mundos 3D · App web',
+    tagline: 'Uma rede social em que você entra.',
+    status: 'beta',
+    short:
+      'Uma rede social em que você entra: publicações e vídeos ficam em volta de você, em mundos 3D ou na sua sala, pela câmera do celular.',
+    long:
+      'EverYone é uma nova experiência social que combina interação, exploração e universos digitais em um ambiente imersivo. As publicações e os vídeos ficam em volta de você: no espaço, no fundo do mar, numa cidade à noite ou na sua sala.',
+    problem: 'Rede social virou uma lista que passa pelo dedo: muita coisa na tela e nenhum lugar para estar.',
+    benefit: 'Você entra, olha em volta e encontra pessoas e histórias dentro de um lugar.',
+    highlights: [
+      { title: 'Mundos em 3D', description: 'Sete mundos para passear, do recife ao buraco negro, com as publicações à sua volta.' },
+      { title: 'Realidade aumentada', description: 'Aponte a câmera do celular e as publicações aparecem no lugar onde você está.' },
+      { title: 'Filme Juntos', description: 'Você grava 6 segundos, outra pessoa continua. O filme nasce a várias mãos.' },
+      { title: 'Entrada sem senha', description: 'O rosto, a digital ou o PIN do aparelho abrem a conta. Nada para decorar.' },
+    ],
+    icon: Orbit,
+    accent: { from: '#6AA1FF', to: '#2F7BFF', glow: 'rgba(106,161,255,0.35)' },
+    ctas: [{ label: 'Explorar o EverYone', href: 'https://everyone.atssistemas.ia.br', variant: 'primary', external: true }],
+  },
   {
     id: 'comanda-certa',
     name: 'Comanda Certa',

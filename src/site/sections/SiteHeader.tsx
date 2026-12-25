@@ -7,6 +7,7 @@ import { scrollToId } from './ui';
 const NAV = [
   { id: 'ats', label: 'A ATS' },
   { id: 'ecossistema', label: 'Ecossistema' },
+  { id: 'everyone', label: 'EverYone' },
   { id: 'diferenciais', label: 'Diferenciais' },
   { id: 'contato', label: 'Contato' },
 ];

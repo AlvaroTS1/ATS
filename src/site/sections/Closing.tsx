@@ -161,7 +161,11 @@ const FAQ = [
     a: `Sim. ${products
       .filter((p) => p.status === 'available')
       .map((p) => p.name)
-      .join(', ')} estão no ar; a ANANKE está em beta aberto para Android; Marte & Netuno está em uso interno e em preparação para o público.`,
+      .join(', ')} estão no ar; o EverYone está em fase de convites; a ANANKE está em beta aberto para Android; Marte & Netuno está em uso interno e em preparação para o público.`,
+  },
+  {
+    q: 'O que é o EverYone e como eu entro?',
+    a: 'É a rede social da ATS em que as publicações e os vídeos ficam em volta de você, em mundos 3D ou no lugar onde você está, pela câmera do celular. Abre no navegador e pode ser instalada na tela inicial. Dá para passear pelos mundos sem conta. Nesta fase, a conta nova entra por convite ou pelas vagas que aparecem neste site quando estão abertas. É grátis, para quem tem 18 anos ou mais.',
   },
   {
     q: 'Os produtos são integrados entre si?',

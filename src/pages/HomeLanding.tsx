@@ -7,6 +7,7 @@ import Hero from '../site/sections/Hero';
 import About from '../site/sections/About';
 import Ecosystem from '../site/sections/Ecosystem';
 import ProductChapter from '../site/sections/ProductChapter';
+import EveryoneChapter from '../site/sections/EveryoneChapter';
 import Differentials from '../site/sections/Differentials';
 import { Contact, Faq, Final, faqJsonLd } from '../site/sections/Closing';
 import SiteFooter from '../site/sections/SiteFooter';
@@ -34,9 +35,10 @@ const HomeLanding: React.FC = () => {
         <Hero />
         <About />
         <Ecosystem />
-        {products.map((p, i) => (
-          <ProductChapter key={p.id} product={p} index={i} total={products.length} />
-        ))}
+        {products.map((p, i) => {
+          const Chapter = p.id === 'everyone' ? EveryoneChapter : ProductChapter;
+          return <Chapter key={p.id} product={p} index={i} total={products.length} />;
+        })}
         <Differentials />
         <Final />
         <Contact />

@@ -718,3 +718,224 @@ html.film-wide section[data-open] [data-film-panel] { justify-content: center; a
 [data-film-side='left'] { transition: opacity 1.2s ease, transform 1.2s cubic-bezier(.2,.7,.2,1); }
 html.film-intro [data-film-side='left'] { opacity: 0 !important; transform: translateY(18px) !important; pointer-events: none; }
 html.film-intro [data-film-shade] { opacity: 0.25; }
+
+/* ── EverYone: palco próprio ─────────────────────────────────────────────────────────────────
+   A pessoa fica no centro da roda e os mundos do aplicativo giram em volta com a rolagem
+   (EveryoneChapter.tsx). Celular primeiro; em tela larga, o texto vai para a esquerda. */
+.ey {
+  --blue: #6aa1ff;
+  position: relative;
+  scroll-margin-top: -4.5rem;
+  color: #f3f5f7;
+  background: linear-gradient(transparent, #05070d 16svh, #05070d calc(100% - 24svh), transparent);
+}
+html.film-on .ey[data-shot] :is(h2, h3) { text-shadow: none; }
+.ey-track { height: 320svh; }
+.ey[data-still] .ey-track { height: auto; }
+.ey-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+  gap: 0.6rem;
+  padding: calc(4.6rem + env(safe-area-inset-top)) 1.25rem calc(1.35rem + env(safe-area-inset-bottom));
+  isolation: isolate;
+}
+.ey-sky { position: absolute; inset: 0; z-index: -1; }
+.ey-sky span {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.9s ease;
+  background: radial-gradient(75% 48% at 50% 55%, color-mix(in srgb, var(--tint) 46%, transparent), transparent 72%);
+}
+/* O chão de pontos do mundo Planeta. */
+.ey-floor {
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  bottom: -6%;
+  height: 46%;
+  background: radial-gradient(circle at center, rgba(140, 180, 255, 0.75) 1.4px, transparent 1.9px) 0 0 / 26px 26px;
+  transform: perspective(420px) rotateX(66deg);
+  transform-origin: 50% 100%;
+  -webkit-mask-image: radial-gradient(60% 90% at 50% 100%, #000, transparent);
+  mask-image: radial-gradient(60% 90% at 50% 100%, #000, transparent);
+  opacity: 0.55;
+}
+.ey-brand { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.ey-logo { width: auto; height: clamp(2.9rem, 8svh, 4.2rem); }
+.ey-pill {
+  flex: none;
+  border: 1px solid color-mix(in srgb, var(--blue) 45%, transparent);
+  border-radius: 99px;
+  padding: 0.3rem 0.7rem;
+  font: 500 0.7rem/1.2 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #bcd6ff;
+}
+.ey-claim {
+  margin-top: 0.7rem;
+  font: 500 0.66rem/1.4 'IBM Plex Mono', ui-monospace, monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9db4d6;
+}
+.ey-title { margin-top: 0.35rem; font-size: clamp(1.3rem, 5.6vw, 1.9rem); font-weight: 500; line-height: 1.16; letter-spacing: -0.015em; color: #c3cede; text-wrap: balance; }
+.ey-title b { font-weight: 600; color: #fff; }
+.ey-ring { position: relative; min-height: 0; margin-inline: -1.25rem; touch-action: pan-y; container-type: size; cursor: grab; }
+.ey-ring:active { cursor: grabbing; }
+.ey-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(100cqh - 10px, 98cqw, 33rem);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 1.1rem;
+  background: #0b1020;
+  border: 1.5px solid color-mix(in srgb, var(--tint) 60%, #fff 25%);
+  box-shadow: 0 0 34px -4px color-mix(in srgb, var(--tint) 75%, transparent);
+  will-change: transform, opacity;
+  user-select: none;
+}
+.ey-card[data-on] { cursor: inherit; }
+.ey-card :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ey-card video { opacity: 0; transition: opacity 0.5s ease; }
+.ey-card video[data-on] { opacity: 1; }
+.ey-where { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.ey-where p { min-width: 0; display: grid; text-align: center; line-height: 1.3; }
+.ey-where b { font-size: 1.05rem; font-weight: 600; }
+.ey-where p span { font-size: 0.82rem; color: #b4c0d0; }
+.ey-arrow { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 99px; border: 1px solid rgba(255, 255, 255, 0.2); background: rgba(8, 12, 22, 0.55); color: #fff; }
+.ey-arrow:disabled { opacity: 0.3; }
+.ey-go { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+.ey-btn {
+  flex: 1 1 auto;
+  display: inline-flex;
+  min-height: 3.1rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  border-radius: 99px;
+  padding: 0 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #fff;
+  background: #1f66e5;
+  box-shadow: 0 0 34px -6px rgba(47, 123, 255, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: background 0.25s, box-shadow 0.25s, transform 0.15s;
+}
+.ey-btn:hover { background: #2a70ee; box-shadow: 0 0 46px -4px rgba(47, 123, 255, 1), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.ey-btn:active { transform: scale(0.98); }
+.ey-btn-ghost { background: rgba(8, 12, 22, 0.55); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.ey-btn-ghost:hover { background: rgba(28, 40, 66, 0.8); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5); }
+.ey-name { letter-spacing: 0; font-size: 1.06em; }
+/* Ao lado do botão flutuante do WhatsApp, sem ficar embaixo dele. */
+.ey-note { flex: 1 0 100%; display: flex; align-items: center; min-height: 3.1rem; padding-right: 4.25rem; font-size: 0.84rem; line-height: 1.4; color: #b4c0d0; }
+.ey-note b { color: #fff; font-weight: 600; }
+.ey-note > span { display: block; }
+
+.ey-more { max-width: 80rem; margin-inline: auto; padding: 4.5rem 1.25rem 28svh; display: grid; gap: 2.75rem; }
+.ey-lead { margin-top: 1rem; font-size: clamp(1.15rem, 4.6vw, 1.6rem); line-height: 1.45; color: #dfe6ef; text-wrap: pretty; }
+.ey-verbs { margin-top: 1rem; font-weight: 600; color: #8fbaff; }
+.ey-features { display: grid; gap: 1.75rem 2rem; }
+.ey-features li { display: grid; grid-template-columns: auto 1fr; column-gap: 1rem; }
+.ey-features svg { grid-row: span 2; color: var(--blue); margin-top: 0.1rem; }
+.ey-features h3 { font-weight: 600; color: #fff; }
+.ey-features p { margin-top: 0.2rem; font-size: 0.95rem; line-height: 1.55; color: #aebaca; }
+.ey-join { display: grid; gap: 1.25rem; padding: 1.5rem; border-radius: 1.25rem; background: linear-gradient(120deg, #0d2350, #0a1226 70%); }
+.ey-join h3 { font-size: 1.35rem; font-weight: 600; line-height: 1.25; color: #fff; }
+.ey-join p { margin-top: 0.5rem; line-height: 1.55; color: #c3cede; }
+.ey-sign { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 1rem; font-size: 0.8rem; color: #8d99a5; }
+.ey-sign b { font-weight: 500; color: #c3cede; }
+
+/* Celular baixo: a roda fica com o espaço, e os dois botões dividem a linha. */
+@media (max-height: 43.75rem) and (orientation: portrait) {
+  .ey-where p span { display: none; }
+  .ey-claim { letter-spacing: 0.04em; margin-top: 0.4rem; }
+  .ey-go { flex-wrap: wrap; }
+  .ey-go .ey-btn { padding-inline: 0.9rem; font-size: 0.86rem; letter-spacing: 0.03em; }
+  .ey-go .ey-btn:not(:only-of-type) svg, .ey-btn-ghost .ey-name { display: none; }
+  .ey-note { font-size: 0.8rem; line-height: 1.3; }
+}
+@media (max-height: 38rem) and (orientation: portrait) {
+  .ey-stage { gap: 0.3rem; padding-top: calc(4.2rem + env(safe-area-inset-top)); padding-bottom: 0.9rem; }
+  .ey-logo { height: 2.4rem; }
+  .ey-claim { display: none; }
+  .ey-title { font-size: 1.12rem; }
+  .ey-go .ey-btn { min-height: 2.75rem; padding-inline: 0.7rem; font-size: 0.8rem; }
+  .ey-note { min-height: 2.6rem; font-size: 0.76rem; }
+}
+@media (min-width: 40rem) {
+  .ey-stage { padding-inline: 2rem; }
+  .ey-ring { margin-inline: -2rem; }
+  .ey-btn { flex: 0 1 auto; }
+  .ey-more { padding-inline: 2rem; }
+  .ey-features { grid-template-columns: 1fr 1fr; }
+  .ey-join { grid-template-columns: 1fr auto; align-items: center; gap: 2rem; padding: 2rem 2.25rem; }
+}
+/* Tela larga, ou celular deitado: texto à esquerda, roda à direita, de cima a baixo. */
+@media (min-width: 64rem), (orientation: landscape) and (max-height: 32rem) {
+  .ey-stage {
+    min-height: 0;
+    grid-template: minmax(0, 1fr) auto auto minmax(0, 1fr) auto / minmax(17rem, 5fr) 7fr;
+    gap: 0 2rem;
+    padding: 4.5rem max(2rem, (100vw - 80rem) / 2 + 2rem) 1.25rem;
+  }
+  .ey-text { grid-area: 2 / 1; }
+  .ey-go { grid-area: 3 / 1; justify-content: flex-start; margin-top: 1.75rem; }
+  .ey-note { min-height: 0; padding: 0.35rem 0 0; font-size: 0.9rem; }
+  /* A roda some antes de chegar ao texto. */
+  .ey-ring {
+    grid-area: 1 / 2 / 5 / 3;
+    margin: 0 calc(max(2rem, (100vw - 80rem) / 2 + 2rem) * -1) 0 0;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 16%);
+    mask-image: linear-gradient(90deg, transparent, #000 16%);
+  }
+  .ey-where { grid-area: 5 / 2; justify-content: center; gap: 1.5rem; }
+  .ey-where p { min-width: 19rem; }
+  .ey-sky span { background: radial-gradient(48% 70% at 68% 50%, color-mix(in srgb, var(--tint) 46%, transparent), transparent 74%); }
+  .ey-brand { justify-content: flex-start; }
+  .ey-logo { height: clamp(2.6rem, 11svh, 6rem); }
+  .ey-title { font-size: clamp(1.25rem, 3vw, 2.7rem); margin-top: 0.6rem; }
+  .ey-claim { margin-top: 1.1rem; font-size: 0.74rem; }
+}
+@media (min-width: 64rem) {
+  .ey-more { grid-template-columns: 5fr 7fr; gap: 4rem; padding-top: 7rem; }
+  .ey-join, .ey-sign { grid-column: 1 / -1; }
+}
+@media (orientation: landscape) and (max-height: 32rem) {
+  .ey-stage { gap: 0 1.5rem; padding-top: 4rem; padding-bottom: 0.75rem; }
+  .ey-go { margin-top: 0.75rem; }
+  .ey-where { justify-content: flex-start; gap: 0.5rem; }
+  .ey-where p { min-width: 7.5rem; }
+  .ey-claim, .ey-where p span { display: none; }
+  .ey-title { font-size: 1.15rem; margin-top: 0.3rem; }
+  .ey-btn { min-height: 2.75rem; padding-inline: 1.1rem; }
+}
+
+/* Chamada do lançamento na abertura do site. */
+.ey-new {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  margin-bottom: 0.85rem;
+  padding: 0.35rem 1rem 0.35rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  color: #dbe6f7;
+  background: rgba(13, 35, 80, 0.72);
+  border: 1px solid rgba(106, 161, 255, 0.5);
+  transition: border-color 0.25s, background 0.25s;
+}
+.ey-new:hover { border-color: #6aa1ff; background: rgba(20, 50, 110, 0.8); }
+.ey-new img { width: auto; height: 1.6rem; }
+.ey-new b { color: #fff; font-weight: 600; }

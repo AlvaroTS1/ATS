@@ -25,7 +25,7 @@ const Ecosystem: React.FC = () => {
         </div>
         <ul className="mt-10 grid gap-2 sm:grid-cols-2 lg:grid-cols-3" onMouseLeave={() => setHover(null)}>
           {products.map((p, i) => (
-            <li key={p.id}>
+            <li key={p.id} className="min-w-0">
               <a
                 href={`#${p.id}`}
                 onClick={(e) => (e.preventDefault(), setHover(null), scrollToId(p.id))}

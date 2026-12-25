@@ -58,6 +58,7 @@ const SiteFooter: React.FC = () => (
           {[
             ['#ats', 'A ATS'],
             ['#ecossistema', 'Ecossistema'],
+            ['#everyone', 'EverYone'],
             ['#diferenciais', 'Diferenciais'],
             ['#contato', 'Contato'],
           ].map(([href, label]) => (
