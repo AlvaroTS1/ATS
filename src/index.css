@@ -673,8 +673,8 @@ html.film-wide {
   --side: calc((100vw - var(--fw)) / 2);
   --pw: min(30rem, calc(var(--side) - 4rem));
 }
-html.film-wide [data-shot]:not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) { padding-inline: 0; }
-html.film-wide [data-shot]:not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) > div:not([aria-hidden]) {
+html.film-wide [data-shot]:not([data-cover]):not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) { padding-inline: 0; }
+html.film-wide [data-shot]:not([data-cover]):not([data-shot='differentials']):not([data-shot='contact']):not([data-shot='ecosystem']) > div:not([aria-hidden]) {
   max-width: none;
   margin-inline: 0;
   display: block;
